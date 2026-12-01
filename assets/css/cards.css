@@ -18,6 +18,12 @@
 .paynet-wc-modal-box { background: #fff; color: #1e1e1e; max-width: 26em; padding: 1.5em; border-radius: 6px; box-shadow: 0 6px 24px rgba( 0, 0, 0, .25 ); }
 .paynet-wc-modal-box p { margin: 0 0 1em; }
 .paynet-wc-modal-box .button { margin-right: .5em; }
+/* Buttons: a gap between them, "Yes" (deletes) — red, "Cancel" — quiet outline; themes paint every button the same. */
+.paynet-wc-modal-box .button.paynet-wc-modal-yes, .paynet-wc-modal-box .button.paynet-wc-modal-no { margin: 0 .6em 0 0 !important; border-radius: 6px !important; min-width: 6em; }
+.paynet-wc-modal-box .button.paynet-wc-modal-yes, .paynet-wc-modal-box .button.paynet-wc-modal-yes:hover, .paynet-wc-modal-box .button.paynet-wc-modal-yes:focus { background: #c62828 !important; border: 1px solid #c62828 !important; color: #fff !important; }
+.paynet-wc-modal-box .button.paynet-wc-modal-yes:hover { background: #a91f1f !important; border-color: #a91f1f !important; }
+.paynet-wc-modal-box .button.paynet-wc-modal-no, .paynet-wc-modal-box .button.paynet-wc-modal-no:hover, .paynet-wc-modal-box .button.paynet-wc-modal-no:focus { background: transparent !important; border: 1px solid #8c8f94 !important; color: #1e1e1e !important; }
+.paynet-wc-modal-box .button.paynet-wc-modal-no:hover { background: #f0f0f1 !important; }
 /* Icons (classic checkout: inside the method label; Blocks: after the title; method list: after each method). ТЗ этап 7б:
    icons differ in size and proportions → aligned by height (24 px of visible mark), width auto. */
 .paynet-wc-label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5em; width: 100%; }
