@@ -22,7 +22,7 @@
    draw it 44 px high so the mark itself is ≈24 px, and let the clear space overlap the neighbours. */
 .paynet-wc-icons img.paynet-wc-icon-googlepay:not(.paynet-wc-icon-custom), .payment_method_paynet_wc .paynet-wc-icons img.paynet-wc-icon-googlepay:not(.paynet-wc-icon-custom) { height: 44px; margin: -10px -10px; }
 /* Dark text on a transparent background (Visa, the "mia" caption) — a light plate keeps it readable on dark themes. */
-.paynet-wc-icons img.paynet-wc-icon-visa:not(.paynet-wc-icon-custom), .paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom) { background: #fff; border-radius: 4px; padding: 3px 4px; }
+.paynet-wc-icons img.paynet-wc-icon-visa:not(.paynet-wc-icon-custom), .paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom), .paynet-wc-icons img.paynet-wc-icon-cashinvoice:not(.paynet-wc-icon-custom) { background: #fff; border-radius: 4px; padding: 3px 4px; }
 /* MIA: horizontal lockup (mark + "mia" in one row) — the plate keeps 2 px so the caption stays readable. */
 .paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom) { padding: 2px 4px; }
 /* Method choice (two or more methods). */
