@@ -80,7 +80,10 @@ for ( const L of LANGS ) {
 		await h.waitUnblocked( page );
 		await expect( page.locator( 'li.payment_method_paynet_wc' ) ).toContainText( L.title );
 		await page.locator( '#payment_method_paynet_wc' ).check().catch( () => {} );
-		await expect( page.locator( '.payment_box.payment_method_paynet_wc' ) ).toContainText( L.description );
+		// 1.0.1: the test mode notice is a separate badge before the description.
+		const [ badge, ...rest ] = L.description.split( /(?<=\.) / );
+		await expect( page.locator( '.payment_box.payment_method_paynet_wc .paynet-wc-test-badge' ) ).toHaveText( badge );
+		await expect( page.locator( '.payment_box.payment_method_paynet_wc' ) ).toContainText( rest.join( ' ' ) );
 		await h.classicPlaceOrder( page, ids, { email: `e2e-${ L.locale }@example.com` } );
 		await page.waitForURL( /paynet\.md/, { timeout: 60000 } );
 		const o = await h.order( request, await h.latestOrder( request ) );

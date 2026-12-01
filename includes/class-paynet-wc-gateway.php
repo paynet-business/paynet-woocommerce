@@ -103,9 +103,6 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 			$this->description = __( 'You will be redirected to the secure Paynet payment page.', 'paynet-for-woocommerce' );
 		}
 		$this->enabled     = $this->get_option( 'enabled' );
-		if ( $this->is_test_mode() ) {
-			$this->description = trim( __( 'TEST MODE: no real money is charged.', 'paynet-for-woocommerce' ) . ' ' . $this->description );
-		}
 
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
@@ -262,6 +259,9 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 	 * Description, the method choice and, for a logged-in customer with saved cards, the card list (ТЗ разд. 9б, этап 7б).
 	 */
 	public function payment_fields() {
+		if ( $this->is_test_mode() ) {
+			echo '<p class="paynet-wc-test-badge-wrap">' . wp_kses_post( self::test_badge() ) . '</p>';
+		}
 		parent::payment_fields();
 		$cards   = is_user_logged_in() && ! is_add_payment_method_page();
 		$methods = $this->checkout_methods();
@@ -284,6 +284,24 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 			echo '</li>';
 		}
 		echo '</ul>';
+	}
+
+	/**
+	 * Test mode notice for customers, a separate element so it can be styled (classic checkout; Blocks builds the same).
+	 *
+	 * @return string
+	 */
+	public static function test_badge() {
+		return '<span class="paynet-wc-test-badge">' . esc_html__( 'TEST MODE: no real money is charged.', 'paynet-for-woocommerce' ) . '</span>';
+	}
+
+	/**
+	 * Title names a single method although the customer chooses between two or more (settings hint, no auto-change).
+	 *
+	 * @return bool
+	 */
+	public function title_names_one_method() {
+		return count( $this->methods() ) >= 2 && 1 === preg_match( '/card|apple\s*pay|google\s*pay|карт/iu', (string) $this->title );
 	}
 
 	/**
@@ -436,9 +454,10 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 				'default' => 'no',
 			),
 			'title'               => array(
-				'title'   => __( 'Title for customers', 'paynet-for-woocommerce' ),
-				'type'    => 'text',
-				'default' => __( 'Online payment', 'paynet-for-woocommerce' ),
+				'title'       => __( 'Title for customers', 'paynet-for-woocommerce' ),
+				'type'        => 'text',
+				'default'     => __( 'Online payment', 'paynet-for-woocommerce' ),
+				'description' => __( 'With several payment methods use a general title, for example "Online payment".', 'paynet-for-woocommerce' ),
 			),
 			'description'         => array(
 				'title'   => __( 'Description', 'paynet-for-woocommerce' ),
@@ -882,6 +901,9 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 			echo '<div class="notice notice-error inline paynet-wc-currency-notice"><p>' . esc_html( sprintf( __( 'Paynet accepts MDL, USD and EUR. The store currency is %s, so Paynet is not shown to customers.', 'paynet-for-woocommerce' ), $currency ) ) . '</p></div>';
 		} elseif ( $this->is_test_mode() && 'MDL' !== $currency ) {
 			echo '<div class="notice notice-warning inline paynet-wc-currency-notice"><p>' . esc_html__( 'Only MDL is available in the Paynet test environment.', 'paynet-for-woocommerce' ) . '</p></div>';
+		}
+		if ( $this->title_names_one_method() ) {
+			echo '<div class="notice notice-warning inline paynet-wc-title-notice"><p>' . esc_html__( 'With several payment methods use a general title, for example "Online payment".', 'paynet-for-woocommerce' ) . '</p></div>';
 		}
 		if ( ! $this->is_configured() ) {
 			echo '<div class="notice notice-info inline paynet-wc-config-notice"><p>' . esc_html__( 'Enter the API login, password and SaleArea of the selected mode: until then Paynet is not shown to customers.', 'paynet-for-woocommerce' ) . '</p></div>';

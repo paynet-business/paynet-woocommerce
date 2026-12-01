@@ -46,6 +46,9 @@ msgstr "Paynet: все"
 msgid "Paid amount differs"
 msgstr "Сумма оплаты отличается"
 
+msgid "TEST MODE: no real money is charged."
+msgstr "ТЕСТОВЫЙ РЕЖИМ: реальные деньги не списываются."
+
 msgid "Card"
 msgstr "Карта"
 
@@ -89,9 +92,6 @@ msgstr "Оплата онлайн"
 msgid "You will be redirected to the secure Paynet payment page."
 msgstr "Вы перейдёте на защищённую страницу оплаты Paynet."
 
-msgid "TEST MODE: no real money is charged."
-msgstr "ТЕСТОВЫЙ РЕЖИМ: реальные деньги не списываются."
-
 msgid "Cards, Apple Pay, Google Pay"
 msgstr "Карты, Apple Pay, Google Pay"
 
@@ -112,6 +112,9 @@ msgstr "Включить Paynet"
 
 msgid "Title for customers"
 msgstr "Название для покупателя"
+
+msgid "With several payment methods use a general title, for example \"Online payment\"."
+msgstr "При нескольких способах оплаты используйте общее название, например «Оплата онлайн»."
 
 msgid "Description"
 msgstr "Описание"

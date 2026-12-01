@@ -46,6 +46,9 @@ msgstr "Paynet: toate"
 msgid "Paid amount differs"
 msgstr "Suma achitată diferă"
 
+msgid "TEST MODE: no real money is charged."
+msgstr "MOD DE TEST: nu se percep bani reali."
+
 msgid "Card"
 msgstr "Card"
 
@@ -89,9 +92,6 @@ msgstr "Plată online"
 msgid "You will be redirected to the secure Paynet payment page."
 msgstr "Veți fi redirecționat către pagina securizată de plată Paynet."
 
-msgid "TEST MODE: no real money is charged."
-msgstr "MOD DE TEST: nu se percep bani reali."
-
 msgid "Cards, Apple Pay, Google Pay"
 msgstr "Carduri, Apple Pay, Google Pay"
 
@@ -112,6 +112,9 @@ msgstr "Activează Paynet"
 
 msgid "Title for customers"
 msgstr "Titlu pentru clienți"
+
+msgid "With several payment methods use a general title, for example \"Online payment\"."
+msgstr "Când sunt mai multe metode de plată, folosiți o denumire generală, de exemplu „Plată online”."
 
 msgid "Description"
 msgstr "Descriere"

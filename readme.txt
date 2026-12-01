@@ -4,7 +4,7 @@ Tags: payment gateway, moldova, apple pay, google pay, credit card
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,10 +98,17 @@ This plugin connects to the Paynet Ecom API, a service of Paynet Services SRL (M
 
 == Changelog ==
 
+= 1.0.1 =
+* Checkout: method list icons right after each method name, theme-styled radio buttons, a more readable MIA logo, the test mode notice as a separate highlighted badge (classic checkout and Checkout block).
+* Settings: a hint when two or more payment methods are chosen and the title still names cards or wallets.
+
 = 1.0.0 =
 * First release on WordPress.org: payments through the Paynet Ecom API (classic checkout, Checkout block, HPOS), refunds, saved cards, test mode, payment methods on the site with own icons, switching from "Paynet Moldova Gateway", English, Russian and Romanian.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Checkout layout fixes. Clear the site cache after updating.
 
 = 1.0.0 =
 First release. If you use the old "Paynet Moldova Gateway" plugin, see "Switching from the old plugin" in the installation notes.

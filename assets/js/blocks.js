@@ -156,6 +156,7 @@
 		}
 
 		return el( 'div', null,
+			data.testBadge ? el( 'p', { className: 'paynet-wc-test-badge-wrap' }, el( 'span', { className: 'paynet-wc-test-badge' }, data.testBadge ) ) : null,
 			el( 'div', null, decode( data.description || '' ) ),
 			choice,
 			! methods.length && false !== data.cardsAlone ? cardList : null

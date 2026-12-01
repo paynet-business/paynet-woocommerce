@@ -75,6 +75,7 @@ final class Paynet_WC_Blocks extends AbstractPaymentMethodType {
 		return array(
 			'title'       => $this->gateway ? $this->gateway->title : $this->get_setting( 'title' ),
 			'description' => $this->gateway ? $this->gateway->description : $this->get_setting( 'description' ),
+			'testBadge'   => $this->gateway && $this->gateway->is_test_mode() ? __( 'TEST MODE: no real money is charged.', 'paynet-for-woocommerce' ) : '',
 			'icons'       => $this->gateway ? $this->gateway->icons() : array(),
 			// Method choice (two or more methods chosen in the settings; ТЗ этап 7б), else [].
 			'methods'     => $this->gateway ? $this->gateway->checkout_methods() : array(),
