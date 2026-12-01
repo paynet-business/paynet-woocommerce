@@ -45,7 +45,7 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 	 * Default titles of earlier versions: a title still equal to one of them was not changed by the merchant
 	 * and follows the current default ([Пр6-6], Р6-3). RU/RO — how the old default was saved on a RU/RO site.
 	 */
-	const OLD_DEFAULT_TITLES = array( 'Online payment', 'Card, Apple Pay, Google Pay (Paynet)', 'Карта, Apple Pay, Google Pay (Paynet)' );
+	const OLD_DEFAULT_TITLES = array( 'Online payment', 'Card, Apple Pay, Google Pay (Paynet)', 'Карта, Apple Pay, Google Pay (Paynet)', 'Card, Apple Pay, Google Pay', 'Карта, Apple Pay, Google Pay', 'Оплата онлайн', 'Plată online', 'Achitare online' );
 
 	/**
 	 * Field with the customer's choice of method (classic form and Blocks payment data, both arrive in $_POST).

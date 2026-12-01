@@ -87,7 +87,7 @@ msgid "Payments through the Paynet payment page: cards, Apple Pay, Google Pay, P
 msgstr "Plăți prin pagina de plată Paynet: carduri, Apple Pay, Google Pay, portofelul Paynet, MIA, Cash Invoice."
 
 msgid "Online payment"
-msgstr "Plată online"
+msgstr "Achitare online"
 
 msgid "You will be redirected to the secure Paynet payment page."
 msgstr "Veți fi redirecționat către pagina securizată de plată Paynet."
@@ -114,7 +114,7 @@ msgid "Title for customers"
 msgstr "Titlu pentru clienți"
 
 msgid "With several payment methods use a general title, for example \"Online payment\"."
-msgstr "Când sunt mai multe metode de plată, folosiți o denumire generală, de exemplu „Plată online”."
+msgstr "Când sunt mai multe metode de plată, folosiți o denumire generală, de exemplu „Achitare online”."
 
 msgid "Description"
 msgstr "Descriere"
@@ -210,7 +210,7 @@ msgid "Choose"
 msgstr "Alege"
 
 msgid "All: customers see one \"Online payment\" line and choose the method on the Paynet page. Choose: one method — one line without a choice; two or more — customers choose the method at checkout. Choose only methods Paynet has enabled for your sale area."
-msgstr "Toate: cumpărătorul vede un singur rând „Plată online” și alege metoda pe pagina Paynet. Alege: o metodă — un rând fără alegere; două sau mai multe — cumpărătorul alege metoda la plasarea comenzii. Alegeți doar metodele pe care Paynet le-a conectat pentru punctul dvs. de vânzare."
+msgstr "Toate: cumpărătorul vede un singur rând „Achitare online” și alege metoda pe pagina Paynet. Alege: o metodă — un rând fără alegere; două sau mai multe — cumpărătorul alege metoda la plasarea comenzii. Alegeți doar metodele pe care Paynet le-a conectat pentru punctul dvs. de vânzare."
 
 msgid "Payment methods on the site: choose at least one method. The previous value is kept."
 msgstr "Metode de plată pe site: alegeți cel puțin o metodă. S-a păstrat valoarea anterioară."

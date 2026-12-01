@@ -101,6 +101,7 @@ This plugin connects to the Paynet Ecom API, a service of Paynet Services SRL (M
 = 1.0.1 =
 * Checkout: method list icons right after each method name, theme-styled radio buttons, a more readable MIA logo, the test mode notice as a separate highlighted badge (classic checkout and Checkout block).
 * Settings: a hint when two or more payment methods are chosen and the title still names cards or wallets.
+* Default title "Online payment" / "Оплата онлайн" / "Achitare online"; a title still equal to an earlier default (e.g. "Card, Apple Pay, Google Pay") switches to it automatically.
 
 = 1.0.0 =
 * First release on WordPress.org: payments through the Paynet Ecom API (classic checkout, Checkout block, HPOS), refunds, saved cards, test mode, payment methods on the site with own icons, switching from "Paynet Moldova Gateway", English, Russian and Romanian.

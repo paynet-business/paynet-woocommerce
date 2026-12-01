@@ -54,7 +54,7 @@ const LANGS = [
 	{
 		n: 2, locale: 'ro_RO', name: 'Romanian',
 		settings: [ 'Activează Paynet', 'MOD DE TEST', 'Verifică conexiunea', 'Șterge datele modulului la ștergerea lui' ],
-		title: 'Plată online',
+		title: 'Achitare online',
 		description: 'MOD DE TEST: nu se percep bani reali. Veți fi redirecționat către pagina securizată de plată Paynet.',
 		note: /Plata Paynet #\d+ a fost creată, Order \d+ \(mod: test\)/,
 	},
