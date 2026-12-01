@@ -184,7 +184,7 @@ test.describe( 'saved cards', () => {
 
 		await page.goto( '/?page_id=' + ids.blocks_checkout );
 		await page.waitForSelector( '.wc-block-checkout', { timeout: 30000 } );
-		await expect( page.getByText( 'Card, Apple Pay, Google Pay (Paynet)' ).first() ).toBeVisible();
+		await expect( page.getByText( 'Online payment' ).first() ).toBeVisible();
 		await expect( page.locator( '.paynet-wc-cards' ) ).toHaveCount( 0 );
 	} );
 

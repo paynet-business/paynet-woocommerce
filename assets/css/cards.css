@@ -13,7 +13,19 @@
 .paynet-wc-modal-box { background: #fff; color: #1e1e1e; max-width: 26em; padding: 1.5em; border-radius: 6px; box-shadow: 0 6px 24px rgba( 0, 0, 0, .25 ); }
 .paynet-wc-modal-box p { margin: 0 0 1em; }
 .paynet-wc-modal-box .button { margin-right: .5em; }
-/* Icons (classic checkout: inside the method label; Blocks: after the title). */
+/* Icons (classic checkout: inside the method label; Blocks: after the title; method list: after each method). ТЗ этап 7б:
+   icons differ in size and proportions → aligned by height (24 px of visible mark), width auto. */
 .paynet-wc-label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5em; width: 100%; }
 .paynet-wc-icons { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35em; margin-left: auto; }
-.paynet-wc-icons img.paynet-wc-icon, .payment_method_paynet_wc .paynet-wc-icons img { display: inline-block; height: 24px; width: auto; max-height: 24px; margin: 0; float: none; vertical-align: middle; }
+.paynet-wc-icons img.paynet-wc-icon, .payment_method_paynet_wc .paynet-wc-icons img { display: inline-block; height: 24px; width: auto; max-height: none; max-width: none; margin: 0; padding: 0; float: none; vertical-align: middle; box-sizing: border-box; }
+/* Google Pay Acceptance Mark: the file has a ≈23 % clear space on every side (brand rules: keep it, do not crop) —
+   draw it 44 px high so the mark itself is ≈24 px, and let the clear space overlap the neighbours. */
+.paynet-wc-icons img.paynet-wc-icon-googlepay:not(.paynet-wc-icon-custom), .payment_method_paynet_wc .paynet-wc-icons img.paynet-wc-icon-googlepay:not(.paynet-wc-icon-custom) { height: 44px; margin: -10px -10px; }
+/* Dark text on a transparent background (Visa, the "mia" caption) — a light plate keeps it readable on dark themes. */
+.paynet-wc-icons img.paynet-wc-icon-visa:not(.paynet-wc-icon-custom), .paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom) { background: #fff; border-radius: 4px; padding: 3px 4px; }
+/* Method choice (two or more methods). */
+.paynet-wc-methods { list-style: none; margin: .75em 0 0; padding: 0; }
+.paynet-wc-method { margin: .5em 0; }
+.paynet-wc-method > label { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; margin: 0; cursor: pointer; }
+.paynet-wc-method .paynet-wc-cards { margin: .25em 0 .5em 1.75em; }
+.paynet-wc-method:not(.is-selected) .paynet-wc-cards { display: none; }

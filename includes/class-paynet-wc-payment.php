@@ -35,7 +35,8 @@ class Paynet_WC_Payment {
 	const META_AMOUNT       = '_paynet_amount';
 	const META_MODE         = '_paynet_mode';
 	const META_PAID_AMOUNT  = '_paynet_paid_amount';
-	const META_MONEY_TYPE   = '_paynet_money_type';
+	const META_MONEY_TYPE   = '_paynet_money_type'; // Method the customer paid with (from Paynet).
+	const META_METHOD       = '_paynet_method';     // Method chosen at checkout: all|card|paynet|mia|cashinvoice (ТЗ этап 7б).
 	const META_MISMATCH     = '_paynet_amount_mismatch';
 	const META_FINAL        = '_paynet_final';
 	const META_NOTICE       = '_paynet_notification';
@@ -291,6 +292,7 @@ class Paynet_WC_Payment {
 		}
 
 		$user_id = $order->get_customer_id();
+		$method  = (string) $order->get_meta( self::META_METHOD );
 		/* translators: %s: order number */
 		$label = sprintf( __( 'Order #%s', 'paynet-for-woocommerce' ), $order->get_order_number() );
 
@@ -322,7 +324,8 @@ class Paynet_WC_Payment {
 				 * @param WC_Order $order     Order.
 				 */
 				'multiline'   => (bool) apply_filters( 'paynet_wc_multiline_products', false, $order ),
-				'card_link_hash' => $user_id > 0 ? $this->gateway->cards()->hash_for_order( $order, $mode ) : '',
+				'card_link_hash' => $user_id > 0 && Paynet_WC_Methods::allows_cards( $method ) ? $this->gateway->cards()->hash_for_order( $order, $mode ) : '',
+				'money_type'     => Paynet_WC_Methods::money_type( $method ),
 			)
 		);
 	}

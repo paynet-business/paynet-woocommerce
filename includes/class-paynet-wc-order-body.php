@@ -125,6 +125,7 @@ final class Paynet_WC_Order_Body {
 	 *     @type array  $lines           Each: code, name, qty (decimal), total (decimal, incl. tax).
 	 *     @type bool   $multiline       Send one product line per order line (default false, see products()).
 	 *     @type string $card_link_hash  Optional saved card token.
+	 *     @type string $money_type      MoneyType: All (default), Card, Paynet, MIA, CashInvoice (ТЗ этап 7б).
 	 * }
 	 * @return array
 	 */
@@ -180,13 +181,28 @@ final class Paynet_WC_Order_Body {
 		if ( '' === $body['Services'][0]['Description'] ) {
 			$body['Services'][0]['Description'] = $body['Services'][0]['Name'];
 		}
-		$body['MoneyType'] = 'All';
+		$body['MoneyType'] = self::money_type( isset( $d['money_type'] ) ? $d['money_type'] : '' );
 		$body['Lang']      = (string) $d['lang'];
 
 		if ( ! empty( $d['card_link_hash'] ) ) {
 			$body['CardLinkHash'] = (string) $d['card_link_hash'];
 		}
 		return $body;
+	}
+
+	/**
+	 * `MoneyType` value: one of the values the API accepts in a request, anything else → All.
+	 *
+	 * @param string $value Value.
+	 * @return string
+	 */
+	public static function money_type( $value ) {
+		foreach ( array( 'All', 'Card', 'Paynet', 'MIA', 'CashInvoice' ) as $allowed ) {
+			if ( 0 === strcasecmp( $allowed, (string) $value ) ) {
+				return $allowed;
+			}
+		}
+		return 'All';
 	}
 
 	/**

@@ -23,18 +23,38 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 	const SALT_OPTION = 'paynet_wc_test_salt';
 
 	/**
-	 * Public test credentials of the shared test account (docs.paynet.md → Quick start).
-	 */
-	/**
-	 * Payment brands whose icons can be shown next to the method title (ТЗ этап 6, [Пр6-2]).
+	 * Icons bundled in assets/images/{id}.svg (ТЗ этап 7б; replaces [Пр6-2]). Apple Pay and Google Pay are the
+	 * official marks — the files must not be changed (Apple and Google brand rules).
 	 */
 	const ICONS = array(
-		'visa'       => 'Visa',
-		'mastercard' => 'Mastercard',
-		'applepay'   => 'Apple Pay',
-		'googlepay'  => 'Google Pay',
+		'visa'        => 'Visa',
+		'mastercard'  => 'Mastercard',
+		'applepay'    => 'Apple Pay',
+		'googlepay'   => 'Google Pay',
+		'paynet'      => 'Paynet',
+		'mia'         => 'MIA',
+		'cashinvoice' => 'Cash Invoice',
 	);
 
+	/**
+	 * Icons shown by default in the "all methods" mode.
+	 */
+	const ICONS_DEFAULT = array( 'visa', 'mastercard', 'applepay', 'googlepay' );
+
+	/**
+	 * Default titles of earlier versions: a title still equal to one of them was not changed by the merchant
+	 * and follows the current default ([Пр6-6], Р6-3). RU/RO — how the old default was saved on a RU/RO site.
+	 */
+	const OLD_DEFAULT_TITLES = array( 'Online payment', 'Card, Apple Pay, Google Pay (Paynet)', 'Карта, Apple Pay, Google Pay (Paynet)' );
+
+	/**
+	 * Field with the customer's choice of method (classic form and Blocks payment data, both arrive in $_POST).
+	 */
+	const METHOD_FIELD = 'paynet_wc_method';
+
+	/**
+	 * Public test credentials of the shared test account (docs.paynet.md → Quick start).
+	 */
 	const TEST_CREDENTIALS = array(
 		'username'   => '771064',
 		'password'   => 'sLgMnGWJ',
@@ -61,9 +81,9 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 	 */
 	public function __construct() {
 		$this->id                 = self::ID;
-		$this->has_fields         = false;
+		$this->has_fields         = true; // Method choice and saved cards (payment_fields prints only what applies).
 		$this->method_title       = __( 'Paynet', 'paynet-for-woocommerce' );
-		$this->method_description = __( 'Card, Apple Pay and Google Pay payments through the Paynet payment page.', 'paynet-for-woocommerce' );
+		$this->method_description = __( 'Payments through the Paynet payment page: cards, Apple Pay, Google Pay, Paynet wallet, MIA, Cash Invoice.', 'paynet-for-woocommerce' );
 		$this->supports           = array( 'products', 'refunds' );
 
 		$this->init_form_fields();
@@ -76,8 +96,8 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 		// A title / description left at the English default follows the site language ([Пр6-6]).
 		$this->title       = $this->get_option( 'title' );
 		$this->description = $this->get_option( 'description' );
-		if ( 'Card, Apple Pay, Google Pay (Paynet)' === $this->title ) {
-			$this->title = __( 'Card, Apple Pay, Google Pay (Paynet)', 'paynet-for-woocommerce' );
+		if ( in_array( $this->title, self::OLD_DEFAULT_TITLES, true ) ) {
+			$this->title = __( 'Online payment', 'paynet-for-woocommerce' );
 		}
 		if ( 'You will be redirected to the secure Paynet payment page.' === $this->description ) {
 			$this->description = __( 'You will be redirected to the secure Paynet payment page.', 'paynet-for-woocommerce' );
@@ -172,52 +192,189 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * Description and, for a logged-in customer with saved cards, the card list (ТЗ разд. 9б).
+	 * Methods chosen in "Payment methods on the site"; [] = all methods Paynet has enabled (ТЗ этап 7б).
+	 *
+	 * @return string[]
 	 */
-	public function payment_fields() {
-		parent::payment_fields();
-		if ( is_user_logged_in() && ! is_add_payment_method_page() ) {
-			$this->cards()->render_list( get_current_user_id() );
-		}
+	public function methods() {
+		return Paynet_WC_Methods::parse( $this->get_option( 'methods', Paynet_WC_Methods::ALL ) );
 	}
 
 	/**
-	 * Icons selected in the settings whose image is available: [ [ 'id', 'label', 'url' ] ].
+	 * Method names for customers.
 	 *
-	 * Image sources, first found: the plugin (assets/images/{id}.svg — if Paynet supplies its own files), then the icons
-	 * WooCommerce ships (assets/images/payment-methods/ — all four in WooCommerce 11.x; older versions —
-	 * credit-cards/ for Visa and Mastercard). Filter `paynet_wc_icon_url` sets any other URL.
+	 * @return string[]
+	 */
+	public static function method_labels() {
+		return array(
+			'card'        => __( 'Cards, Apple Pay, Google Pay', 'paynet-for-woocommerce' ),
+			'paynet'      => __( 'Paynet wallet', 'paynet-for-woocommerce' ),
+			'mia'         => __( 'MIA', 'paynet-for-woocommerce' ),
+			'cashinvoice' => __( 'Cash Invoice', 'paynet-for-woocommerce' ),
+		);
+	}
+
+	/**
+	 * Methods the customer chooses from (two or more chosen in the settings), else []:
+	 * [ [ 'id', 'label', 'icons' => [...] ] ].
+	 *
+	 * @return array[]
+	 */
+	public function checkout_methods() {
+		$ids = $this->methods();
+		if ( count( $ids ) < 2 ) {
+			return array();
+		}
+		$labels = self::method_labels();
+		$out    = array();
+		foreach ( $ids as $id ) {
+			$out[] = array(
+				'id'    => $id,
+				'label' => $labels[ $id ],
+				'icons' => $this->icons_list( Paynet_WC_Methods::icons( $id ), 'method-' . $id ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Saved cards are offered without a method choice: "all" or the only method is "cards".
+	 *
+	 * @return bool
+	 */
+	public function cards_without_choice() {
+		$ids = $this->methods();
+		return ! $ids || array( 'card' ) === $ids;
+	}
+
+	/**
+	 * Method of the order from the customer's choice (classic form or Blocks payment data).
+	 *
+	 * @return string all|card|paynet|mia|cashinvoice
+	 */
+	public function posted_method() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verified the checkout / pay-for-order nonce.
+		$posted = isset( $_POST[ self::METHOD_FIELD ] ) ? sanitize_key( wp_unslash( $_POST[ self::METHOD_FIELD ] ) ) : '';
+		return Paynet_WC_Methods::resolve( $this->get_option( 'methods', Paynet_WC_Methods::ALL ), $posted );
+	}
+
+	/**
+	 * Description, the method choice and, for a logged-in customer with saved cards, the card list (ТЗ разд. 9б, этап 7б).
+	 */
+	public function payment_fields() {
+		parent::payment_fields();
+		$cards   = is_user_logged_in() && ! is_add_payment_method_page();
+		$methods = $this->checkout_methods();
+		if ( ! $methods ) {
+			if ( $cards && $this->cards_without_choice() ) {
+				$this->cards()->render_list( get_current_user_id() );
+			}
+			return;
+		}
+		echo '<ul class="paynet-wc-methods">';
+		foreach ( $methods as $i => $method ) {
+			echo '<li class="paynet-wc-method paynet-wc-method-' . esc_attr( $method['id'] ) . ( 0 === $i ? ' is-selected' : '' ) . '"><label>';
+			echo '<input type="radio" name="' . esc_attr( self::METHOD_FIELD ) . '" value="' . esc_attr( $method['id'] ) . '"' . ( 0 === $i ? ' checked' : '' ) . '> ';
+			echo '<span class="paynet-wc-method-label">' . esc_html( $method['label'] ) . '</span>';
+			echo $this->icons_html( $method['icons'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in icons_html().
+			echo '</label>';
+			if ( 'card' === $method['id'] && $cards ) {
+				$this->cards()->render_list( get_current_user_id() );
+			}
+			echo '</li>';
+		}
+		echo '</ul>';
+	}
+
+	/**
+	 * Icon URL: the image the merchant chose in the media library, else the plugin's file.
+	 *
+	 * @param string $id Icon id.
+	 * @return array{url:string,custom:bool}
+	 */
+	public function icon_source( $id ) {
+		$replace = (array) $this->get_option( 'icon_replace', array() );
+		if ( ! empty( $replace[ $id ] ) && function_exists( 'wp_get_attachment_url' ) ) {
+			$url = wp_get_attachment_url( (int) $replace[ $id ] );
+			if ( $url ) {
+				return array(
+					'url'    => (string) $url,
+					'custom' => true,
+				);
+			}
+		}
+		return array(
+			'url'    => is_readable( PAYNET_WC_DIR . 'assets/images/' . $id . '.svg' ) ? PAYNET_WC_URL . 'assets/images/' . $id . '.svg' : '',
+			'custom' => false,
+		);
+	}
+
+	/**
+	 * Icons by id: [ [ 'id', 'label', 'url', 'custom' ] ].
+	 *
+	 * Filters: `paynet_wc_icon_url` ($url, $id) — URL of one icon; `paynet_wc_icons` ($icons, $context) — the list
+	 * (context: 'title' or 'method-{id}').
+	 *
+	 * @param string[] $ids     Icon ids.
+	 * @param string   $context Where the icons are shown.
+	 * @return array[]
+	 */
+	public function icons_list( array $ids, $context ) {
+		$out = array();
+		foreach ( $ids as $id ) {
+			if ( ! isset( self::ICONS[ $id ] ) ) {
+				continue;
+			}
+			$src = $this->icon_source( $id );
+			$url = (string) apply_filters( 'paynet_wc_icon_url', $src['url'], $id );
+			if ( '' !== $url ) {
+				$out[] = array(
+					'id'     => $id,
+					'label'  => self::ICONS[ $id ],
+					'url'    => $url,
+					'custom' => $src['custom'] || $url !== $src['url'],
+				);
+			}
+		}
+		return (array) apply_filters( 'paynet_wc_icons', $out, $context );
+	}
+
+	/**
+	 * Icons next to the title: "all" — the icons chosen in the "Icons" setting; one method — its icons;
+	 * two or more — none (each method in the list has its own).
 	 *
 	 * @return array[]
 	 */
 	public function icons() {
-		$selected = $this->get_option( 'icons' ); // Unset → default (all); none selected → ''.
-		$out      = array();
-		foreach ( (array) $selected as $id ) {
-			if ( ! isset( self::ICONS[ $id ] ) ) {
-				continue;
-			}
-			$url = '';
-			if ( is_readable( PAYNET_WC_DIR . 'assets/images/' . $id . '.svg' ) ) {
-				$url = PAYNET_WC_URL . 'assets/images/' . $id . '.svg';
-			} elseif ( function_exists( 'WC' ) ) {
-				foreach ( array( 'assets/images/payment-methods/' . $id . '.svg', 'assets/images/icons/credit-cards/' . $id . '.svg' ) as $rel ) {
-					if ( is_readable( WC()->plugin_path() . '/' . $rel ) ) {
-						$url = WC()->plugin_url() . '/' . $rel;
-						break;
-					}
-				}
-			}
-			$url = (string) apply_filters( 'paynet_wc_icon_url', $url, $id );
-			if ( '' !== $url ) {
-				$out[] = array(
-					'id'    => $id,
-					'label' => self::ICONS[ $id ],
-					'url'   => $url,
-				);
-			}
+		$ids = $this->methods();
+		if ( ! $ids ) {
+			$ids = array_values( (array) $this->get_option( 'icons' ) ); // Unset → default; none selected → ''.
+		} elseif ( 1 === count( $ids ) ) {
+			$ids = Paynet_WC_Methods::icons( $ids[0] );
+		} else {
+			$ids = array();
 		}
-		return $out;
+		return $this->icons_list( array_filter( $ids, 'is_string' ), 'title' );
+	}
+
+	/**
+	 * Icons markup.
+	 *
+	 * @param array[] $icons Icons.
+	 * @return string
+	 */
+	public function icons_html( array $icons ) {
+		$html = '';
+		foreach ( $icons as $icon ) {
+			$html .= sprintf(
+				'<img class="paynet-wc-icon paynet-wc-icon-%1$s%4$s" src="%2$s" alt="%3$s" />',
+				esc_attr( $icon['id'] ),
+				esc_url( $icon['url'] ),
+				esc_attr( $icon['label'] ),
+				! empty( $icon['custom'] ) ? ' paynet-wc-icon-custom' : ''
+			);
+		}
+		return '' !== $html ? '<span class="paynet-wc-icons">' . $html . '</span>' : '';
 	}
 
 	/**
@@ -226,12 +383,7 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 	 * @return string
 	 */
 	public function get_icon() {
-		$html = '';
-		foreach ( $this->icons() as $icon ) {
-			$html .= sprintf( '<img class="paynet-wc-icon paynet-wc-icon-%1$s" src="%2$s" alt="%3$s" />', esc_attr( $icon['id'] ), esc_url( $icon['url'] ), esc_attr( $icon['label'] ) );
-		}
-		$html = '' !== $html ? '<span class="paynet-wc-icons">' . $html . '</span>' : '';
-		return apply_filters( 'woocommerce_gateway_icon', $html, $this->id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core hook.
+		return apply_filters( 'woocommerce_gateway_icon', $this->icons_html( $this->icons() ), $this->id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core hook.
 	}
 
 	/**
@@ -286,20 +438,30 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 			'title'               => array(
 				'title'   => __( 'Title for customers', 'paynet-for-woocommerce' ),
 				'type'    => 'text',
-				'default' => __( 'Card, Apple Pay, Google Pay (Paynet)', 'paynet-for-woocommerce' ),
+				'default' => __( 'Online payment', 'paynet-for-woocommerce' ),
 			),
 			'description'         => array(
 				'title'   => __( 'Description', 'paynet-for-woocommerce' ),
 				'type'    => 'textarea',
 				'default' => __( 'You will be redirected to the secure Paynet payment page.', 'paynet-for-woocommerce' ),
 			),
+			'methods'             => array(
+				'title'   => __( 'Payment methods on the site', 'paynet-for-woocommerce' ),
+				'type'    => 'paynet_methods',
+				'default' => Paynet_WC_Methods::ALL,
+			),
 			'icons'               => array(
 				'title'       => __( 'Icons', 'paynet-for-woocommerce' ),
 				'type'        => 'multiselect',
 				'class'       => 'wc-enhanced-select',
 				'options'     => self::ICONS,
-				'default'     => array_keys( self::ICONS ),
-				'description' => __( 'Shown next to the title at checkout. Show only the methods Paynet has enabled for your sale area.', 'paynet-for-woocommerce' ),
+				'default'     => self::ICONS_DEFAULT,
+				'description' => __( 'Shown next to the title when "All methods Paynet has enabled for you" is selected. Show only the methods Paynet has enabled for your sale area. With chosen methods each method shows its own icons.', 'paynet-for-woocommerce' ),
+			),
+			'icon_replace'        => array(
+				'title'   => __( 'Replace icons', 'paynet-for-woocommerce' ),
+				'type'    => 'paynet_icons',
+				'default' => array(),
 			),
 			'mode'                => array(
 				'title'   => __( 'Mode', 'paynet-for-woocommerce' ),
@@ -407,6 +569,117 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 				'default' => 'no',
 			),
 		);
+	}
+
+	/**
+	 * "Payment methods on the site": all (default) or chosen methods, at least one (ТЗ этап 7б).
+	 *
+	 * @param string $key  Field key.
+	 * @param array  $data Field data.
+	 * @return string
+	 */
+	public function generate_paynet_methods_html( $key, $data ) {
+		$name   = $this->get_field_key( $key );
+		$chosen = $this->methods();
+		ob_start();
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc"><?php echo esc_html( $data['title'] ); ?></th>
+			<td class="forminp">
+				<fieldset class="paynet-wc-methods-setting">
+					<label><input type="radio" name="<?php echo esc_attr( $name ); ?>_mode" value="all"<?php checked( ! $chosen ); ?> /> <?php esc_html_e( 'All methods Paynet has enabled for you', 'paynet-for-woocommerce' ); ?></label><br />
+					<label><input type="radio" name="<?php echo esc_attr( $name ); ?>_mode" value="select"<?php checked( (bool) $chosen ); ?> /> <?php esc_html_e( 'Choose', 'paynet-for-woocommerce' ); ?></label>
+					<div class="paynet-wc-methods-choice" style="margin:.5em 0 0 1.75em">
+						<?php foreach ( self::method_labels() as $id => $label ) : ?>
+							<label style="display:block;margin:.25em 0"><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[]" value="<?php echo esc_attr( $id ); ?>"<?php checked( in_array( $id, $chosen, true ) ); ?> /> <?php echo esc_html( $label ); ?></label>
+						<?php endforeach; ?>
+					</div>
+					<p class="description"><?php esc_html_e( 'All: customers see one "Online payment" line and choose the method on the Paynet page. Choose: one method — one line without a choice; two or more — customers choose the method at checkout. Choose only methods Paynet has enabled for your sale area.', 'paynet-for-woocommerce' ); ?></p>
+				</fieldset>
+			</td>
+		</tr>
+		<?php
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Save "Payment methods on the site": "Choose" with nothing ticked keeps the previous value.
+	 *
+	 * @param string $key   Key.
+	 * @param mixed  $value Ticked methods.
+	 * @return string
+	 */
+	public function validate_paynet_methods_field( $key, $value ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in process_admin_options().
+		$mode    = isset( $_POST[ $this->get_field_key( $key ) . '_mode' ] ) ? sanitize_key( wp_unslash( $_POST[ $this->get_field_key( $key ) . '_mode' ] ) ) : 'all';
+		$setting = Paynet_WC_Methods::to_setting( $mode, is_array( $value ) ? array_map( 'sanitize_key', $value ) : array() );
+		if ( null === $setting ) {
+			WC_Admin_Settings::add_error( __( 'Payment methods on the site: choose at least one method. The previous value is kept.', 'paynet-for-woocommerce' ) );
+			return (string) $this->get_option( $key, Paynet_WC_Methods::ALL );
+		}
+		return $setting;
+	}
+
+	/**
+	 * "Replace icons": for each icon — the current image, "Replace" (media library) and "Restore".
+	 * Stored in the settings, so a plugin update does not undo it.
+	 *
+	 * @param string $key  Field key.
+	 * @param array  $data Field data.
+	 * @return string
+	 */
+	public function generate_paynet_icons_html( $key, $data ) {
+		$name    = $this->get_field_key( $key );
+		$replace = (array) $this->get_option( $key, array() );
+		ob_start();
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc"><?php echo esc_html( $data['title'] ); ?></th>
+			<td class="forminp">
+				<table class="paynet-wc-icon-replace widefat striped" style="max-width:40em">
+					<tbody>
+					<?php
+					foreach ( self::ICONS as $id => $label ) :
+						$src     = $this->icon_source( $id );
+						$default = PAYNET_WC_URL . 'assets/images/' . $id . '.svg';
+						?>
+						<tr data-icon="<?php echo esc_attr( $id ); ?>">
+							<td style="width:9em"><?php echo esc_html( $label ); ?></td>
+							<td style="width:7em"><img class="paynet-wc-icon-preview" src="<?php echo esc_url( $src['url'] ); ?>" data-default="<?php echo esc_url( $default ); ?>" alt="" style="height:24px;width:auto;max-width:6em" /></td>
+							<td>
+								<input type="hidden" name="<?php echo esc_attr( $name . '[' . $id . ']' ); ?>" value="<?php echo esc_attr( $src['custom'] ? (string) (int) $replace[ $id ] : '' ); ?>" class="paynet-wc-icon-id" />
+								<button type="button" class="button paynet-wc-icon-choose"><?php esc_html_e( 'Replace', 'paynet-for-woocommerce' ); ?></button>
+								<button type="button" class="button-link paynet-wc-icon-reset" <?php echo esc_attr( $src['custom'] ? '' : 'hidden' ); ?>><?php esc_html_e( 'Restore', 'paynet-for-woocommerce' ); ?></button>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+				<p class="description"><?php esc_html_e( 'Choose your own image from the media library (SVG or PNG; shown 24 px high). A plugin update does not change your choice.', 'paynet-for-woocommerce' ); ?></p>
+			</td>
+		</tr>
+		<?php
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Save "Replace icons": only existing image attachments.
+	 *
+	 * @param string $key   Key.
+	 * @param mixed  $value [ icon id => attachment ID ].
+	 * @return array
+	 */
+	public function validate_paynet_icons_field( $key, $value ) {
+		$out = array();
+		foreach ( (array) $value as $id => $attachment ) {
+			$id         = sanitize_key( (string) $id );
+			$attachment = absint( $attachment );
+			// Any image type, SVG included (wp_attachment_is_image() rejects SVG; the site decides whether SVG uploads are allowed).
+			if ( isset( self::ICONS[ $id ] ) && $attachment > 0 && 0 === strpos( (string) get_post_mime_type( $attachment ), 'image/' ) ) {
+				$out[ $id ] = $attachment;
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -632,7 +905,16 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 		if ( 'woocommerce_page_wc-settings' !== $hook ) {
 			return;
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only decides whether to load the media library.
+		if ( isset( $_GET['section'] ) && self::ID === sanitize_key( wp_unslash( $_GET['section'] ) ) ) {
+			wp_enqueue_media(); // "Replace icons".
+		}
 		wp_enqueue_script( 'paynet-wc-admin', PAYNET_WC_URL . 'assets/js/admin.js', array(), PAYNET_WC_VERSION, true );
+		wp_localize_script(
+			'paynet-wc-admin',
+			'paynetWcAdmin',
+			array( 'chooseIcon' => __( 'Choose an icon', 'paynet-for-woocommerce' ) )
+		);
 	}
 
 	/**
@@ -664,7 +946,8 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 		if ( ! $order ) {
 			return array( 'result' => 'failure' );
 		}
-		$this->cards()->remember_choice( $order );
+		$order->update_meta_data( Paynet_WC_Payment::META_METHOD, $this->posted_method() );
+		$this->cards()->remember_choice( $order ); // Saves the order.
 		$result = $this->payments()->pay( $order );
 		if ( isset( $result['redirect'] ) ) {
 			return array(

@@ -102,7 +102,7 @@ jobs:
       matrix:
         hpos: ['on', 'off']
     env:
-      STAGE: '7'
+      STAGE: '7b'
       TZ_COVERAGE: '33'
       HPOS: ${{ matrix.hpos }}
     defaults:
@@ -153,12 +153,12 @@ jobs:
         id: pw
       - name: Report (Summary)
         if: always()
-        run: node ../tools/e2e-report.js results/results.json "$GITHUB_STEP_SUMMARY" results/videos.tsv "Final run on the archive — E2E, HPOS ${HPOS}" tz
+        run: node ../tools/e2e-report.js results/results.json "$GITHUB_STEP_SUMMARY" results/videos.tsv "Stage 7б on the archive — E2E (all scenarios), HPOS ${HPOS}" stage7b
       - name: Stage video
         if: always() && matrix.hpos == 'on'
         run: |
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
-          SPEEDUP=3 bash ../tools/stage-video.sh results/videos.tsv "results/video-stage-${STAGE}.mp4" "Paynet for WooCommerce 1.0.0 — final report (x3 speed) — ${GITHUB_SHA::7}"
+          SPEEDUP=3 bash ../tools/stage-video.sh results/videos.tsv "results/video-stage-${STAGE}.mp4" "Paynet for WooCommerce 1.0.0 — stage 7b: payment methods and icons (x3 speed) — ${GITHUB_SHA::7}"
       - uses: actions/upload-artifact@v4
         if: always() && matrix.hpos == 'on'
         with:

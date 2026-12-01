@@ -47,14 +47,14 @@ const LANGS = [
 	{
 		n: 1, locale: 'ru_RU', name: 'Russian',
 		settings: [ 'Включить Paynet', 'ТЕСТОВЫЙ РЕЖИМ', 'Проверить подключение', 'Удалять данные плагина при его удалении' ],
-		title: 'Карта, Apple Pay, Google Pay (Paynet)',
+		title: 'Оплата онлайн',
 		description: 'ТЕСТОВЫЙ РЕЖИМ: реальные деньги не списываются. Вы перейдёте на защищённую страницу оплаты Paynet.',
 		note: /Создан платёж Paynet #\d+, Order \d+ \(режим: тест\)/,
 	},
 	{
 		n: 2, locale: 'ro_RO', name: 'Romanian',
 		settings: [ 'Activează Paynet', 'MOD DE TEST', 'Verifică conexiunea', 'Șterge datele modulului la ștergerea lui' ],
-		title: 'Card, Apple Pay, Google Pay (Paynet)',
+		title: 'Plată online',
 		description: 'MOD DE TEST: nu se percep bani reali. Veți fi redirecționat către pagina securizată de plată Paynet.',
 		note: /Plata Paynet #\d+ a fost creată, Order \d+ \(mod: test\)/,
 	},
@@ -135,7 +135,7 @@ test( 'S6-3 Payment method icons: classic and Blocks, selection in the settings'
 		await h.setOptions( request, { paynet_wc_settings: { icons: '' } } );
 		await guest.goto( '/?page_id=' + ids.blocks_checkout );
 		await guest.waitForSelector( '.wc-block-checkout', { timeout: 30000 } );
-		await expect( guest.getByText( 'Card, Apple Pay, Google Pay (Paynet)' ).first() ).toBeVisible();
+		await expect( guest.getByText( 'Online payment' ).first() ).toBeVisible();
 		await expect( guest.locator( '.paynet-wc-label img' ) ).toHaveCount( 0 );
 	}
 } );

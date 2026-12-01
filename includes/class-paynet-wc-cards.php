@@ -464,6 +464,10 @@ class Paynet_WC_Cards {
 		}
 		// Styles for everyone (payment method icons), the card script only for logged-in customers.
 		wp_enqueue_style( 'paynet-wc-cards', PAYNET_WC_URL . 'assets/css/cards.css', array(), PAYNET_WC_VERSION );
+		if ( is_checkout() ) {
+			// Method choice in the classic checkout and "Pay for order" (ТЗ этап 7б); Blocks has its own in blocks.js.
+			wp_enqueue_script( 'paynet-wc-checkout', PAYNET_WC_URL . 'assets/js/checkout.js', array(), PAYNET_WC_VERSION, true );
+		}
 		if ( ! is_user_logged_in() ) {
 			return;
 		}

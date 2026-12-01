@@ -8,11 +8,11 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept card, Apple Pay and Google Pay payments in WooCommerce through the secure Paynet payment page (Moldova).
+Accept cards, Apple Pay, Google Pay, Paynet wallet, MIA and Cash Invoice in WooCommerce through the secure Paynet payment page (Moldova).
 
 == Description ==
 
-Paynet for WooCommerce connects your store to the Paynet Ecom API. At checkout the customer is redirected to the secure Paynet payment page and pays by card, Apple Pay, Google Pay or another method that Paynet has enabled for your store. Card data is entered only on the Paynet page and never reaches your site.
+Paynet for WooCommerce connects your store to the Paynet Ecom API. At checkout the customer is redirected to the secure Paynet payment page and pays by card, Apple Pay, Google Pay, Paynet wallet, MIA instant payment or Cash Invoice — the methods Paynet has enabled for your store. Card data is entered only on the Paynet page and never reaches your site.
 
 = Features =
 
@@ -25,7 +25,8 @@ Paynet for WooCommerce connects your store to the Paynet Ecom API. At checkout t
 * Saved cards for registered customers (optional): choose or delete a saved card at checkout and in My account. Consent to save a card is given on the Paynet page.
 * Test mode with the public Paynet test account, "Fill with test credentials" and "Check connection" buttons.
 * The paid amount is checked against the order: a smaller amount (for example, a discount set up by Paynet) is marked for review, a larger or different one puts the order on hold.
-* Payment method icons (Visa, Mastercard, Apple Pay, Google Pay) — choose which to show.
+* Payment methods on the site: all methods Paynet has enabled (one "Online payment" line) or only the ones you choose; with two or more the customer chooses the method at checkout.
+* Payment method icons bundled in the plugin (official Apple Pay and Google Pay marks); any icon can be replaced with your own image from the media library.
 * English, Russian and Romanian; the Paynet page opens in the store language.
 
 = Requirements =
@@ -67,7 +68,7 @@ The test account is shared, so an order number may already be used by someone el
 
 = Which payment methods does the customer see? =
 
-All methods Paynet has enabled for your sale area are shown on the Paynet page. In the plugin settings choose the icons shown at checkout so that they match these methods.
+By default ("All methods Paynet has enabled for you") the customer sees one "Online payment" line and chooses the method on the Paynet page; choose the icons shown next to it so that they match these methods. With "Choose" you offer only the methods you tick: Cards, Apple Pay, Google Pay; Paynet wallet; MIA; Cash Invoice. Tick only methods Paynet has enabled for your sale area. Apple Pay and Google Pay are part of "Cards" and cannot be offered separately.
 
 = Can I charge a saved card without the customer? =
 
@@ -79,7 +80,7 @@ By default nothing is deleted except pending background checks. If "Delete plugi
 
 == Screenshots ==
 
-1. Settings: test mode, credentials, Callback URL, icons and options.
+1. Settings: test mode, credentials, Callback URL, payment methods, icons and options.
 2. Classic checkout with the payment method icons.
 3. Checkout block: the customer chooses a saved card or a new card.
 4. My account → Payment methods: saved cards with deletion.
@@ -90,15 +91,15 @@ This plugin connects to the Paynet Ecom API, a service of Paynet Services SRL (M
 
 * **When:** when a customer places an order with Paynet (payment creation), when the customer returns from the payment page, during background status checks, when a notification arrives, when the admin makes a refund or clicks "Check connection", and when a customer deletes a saved card.
 * **Where:** `https://ecom-api.paynet.md` (live mode) and `https://ecom-api-test.paynet.md` (test mode); the customer is redirected to the Paynet payment page.
-* **What is sent:** API login and password (to obtain an access token); order number, amount, currency, payment window, store name and an order summary; customer first and last name, e-mail, phone and customer ID (for saved cards); return addresses of your store; the saved card reference for payments and deletion of saved cards; the refund amount.
+* **What is sent:** API login and password (to obtain an access token); order number, amount, currency, payment method chosen by the customer, payment window, store name and an order summary; customer first and last name, e-mail, phone and customer ID (for saved cards); return addresses of your store; the saved card reference for payments and deletion of saved cards; the refund amount.
 * **What is received:** payment status, paid amount, payment method, masked card number, card expiry and the saved card reference.
-* Paynet Services SRL privacy policy: https://info.paynet.md/wallet/document/saveas/privacy%20policy%20paynet.pdf
-* Terms of service: https://paynet.md
+* Paynet Services SRL privacy policy:
+* Terms of service:
 
 == Changelog ==
 
 = 1.0.0 =
-* First release on WordPress.org: payments through the Paynet Ecom API (classic checkout, Checkout block, HPOS), refunds, saved cards, test mode, switching from "Paynet Moldova Gateway", English, Russian and Romanian.
+* First release on WordPress.org: payments through the Paynet Ecom API (classic checkout, Checkout block, HPOS), refunds, saved cards, test mode, payment methods on the site with own icons, switching from "Paynet Moldova Gateway", English, Russian and Romanian.
 
 == Upgrade Notice ==
 
