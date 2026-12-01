@@ -30,6 +30,7 @@ const BASE = () => ( {
 const asGuest = async ( page ) => {
 	await page.context().clearCookies();
 };
+// Icon alts; used with expect.poll — Blocks renders the payment method after the page loads.
 const alts = ( loc ) => loc.evaluateAll( ( imgs ) => imgs.map( ( i ) => i.alt ) );
 const loadedAll = ( loc ) => loc.evaluateAll( ( imgs ) => imgs.every( ( i ) => i.complete && i.naturalWidth > 0 ) );
 
@@ -115,13 +116,13 @@ test( 'S7-2 "All": one "Online payment" line with icons, no choice; MoneyType Al
 	await classic( page );
 	const li = page.locator( 'li.payment_method_paynet_wc' );
 	await expect( li ).toContainText( 'Online payment' );
-	expect( await alts( li.locator( '> label img.paynet-wc-icon' ) ) ).toEqual( CARD_ICONS );
+	await expect.poll( () => alts( li.locator( '> label img.paynet-wc-icon' ) ) ).toEqual( CARD_ICONS );
 	expect( await loadedAll( li.locator( 'img.paynet-wc-icon' ) ) ).toBe( true );
 	await expect( page.locator( 'input[name="paynet_wc_method"]' ) ).toHaveCount( 0 );
 
 	await blocks( page );
 	await expect( page.getByText( 'Online payment' ).first() ).toBeVisible();
-	expect( await alts( page.locator( '.paynet-wc-label img.paynet-wc-icon' ) ) ).toEqual( CARD_ICONS );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-label img.paynet-wc-icon' ) ) ).toEqual( CARD_ICONS );
 	await expect( page.locator( 'input[name="paynet_wc_method"]' ) ).toHaveCount( 0 );
 
 	await h.classicPlaceOrder( page, ids, { email: 'e2e-7b-all@example.com' } );
@@ -141,11 +142,11 @@ test( 'S7-3 One method "Cards": one line with the card icons, no choice; MoneyTy
 	await classic( page );
 	const li = page.locator( 'li.payment_method_paynet_wc' );
 	await expect( li ).toContainText( 'Online payment' );
-	expect( await alts( li.locator( 'img.paynet-wc-icon' ) ), 'method icons, not the "Icons" setting' ).toEqual( CARD_ICONS );
+	await expect.poll( () => alts( li.locator( 'img.paynet-wc-icon' ) ), { message: 'method icons, not the "Icons" setting' } ).toEqual( CARD_ICONS );
 	await expect( page.locator( 'input[name="paynet_wc_method"]' ) ).toHaveCount( 0 );
 
 	await blocks( page );
-	expect( await alts( page.locator( '.paynet-wc-label img.paynet-wc-icon' ) ) ).toEqual( CARD_ICONS );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-label img.paynet-wc-icon' ) ) ).toEqual( CARD_ICONS );
 
 	await h.classicPlaceOrder( page, ids, { email: 'e2e-7b-card@example.com' } );
 	await page.waitForURL( /paynet\.md/, { timeout: 60000 } );
@@ -165,9 +166,9 @@ test( 'S7-4 One method "MIA": MIA icon only; MoneyType MIA, the Paynet page open
 	await h.addToCart( page, ids.product );
 
 	await classic( page );
-	expect( await alts( page.locator( 'li.payment_method_paynet_wc img.paynet-wc-icon' ) ) ).toEqual( [ 'MIA' ] );
+	await expect.poll( () => alts( page.locator( 'li.payment_method_paynet_wc img.paynet-wc-icon' ) ) ).toEqual( [ 'MIA' ] );
 	await blocks( page );
-	expect( await alts( page.locator( '.paynet-wc-label img.paynet-wc-icon' ) ) ).toEqual( [ 'MIA' ] );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-label img.paynet-wc-icon' ) ) ).toEqual( [ 'MIA' ] );
 
 	await h.classicPlaceOrder( page, ids, { email: 'e2e-7b-mia@example.com' } );
 	await page.waitForURL( /paynet\.md/, { timeout: 60000 } );
@@ -193,10 +194,10 @@ test( 'S7-5 Two or more methods, classic: list with own icons, first preselected
 	await expect( radios.first() ).toBeChecked();
 	const labels = await page.locator( '.paynet-wc-method-label' ).allTextContents();
 	expect( labels ).toEqual( [ 'Cards, Apple Pay, Google Pay', 'Paynet wallet', 'MIA', 'Cash Invoice' ] );
-	expect( await alts( page.locator( '.paynet-wc-method-card img' ) ) ).toEqual( CARD_ICONS );
-	expect( await alts( page.locator( '.paynet-wc-method-paynet img' ) ) ).toEqual( [ 'Paynet' ] );
-	expect( await alts( page.locator( '.paynet-wc-method-mia img' ) ) ).toEqual( [ 'MIA' ] );
-	expect( await alts( page.locator( '.paynet-wc-method-cashinvoice img' ) ) ).toEqual( [ 'Cash Invoice' ] );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-method-card img' ) ) ).toEqual( CARD_ICONS );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-method-paynet img' ) ) ).toEqual( [ 'Paynet' ] );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-method-mia img' ) ) ).toEqual( [ 'MIA' ] );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-method-cashinvoice img' ) ) ).toEqual( [ 'Cash Invoice' ] );
 	expect( await loadedAll( page.locator( '.paynet-wc-methods img' ) ) ).toBe( true );
 
 	// The choice survives a re-render of the payment section (update_checkout).
@@ -224,8 +225,8 @@ test( 'S7-6 Two or more methods, Blocks: the same list; Cash Invoice → MoneyTy
 	const radios = page.locator( 'input[name="paynet_wc_method"]' );
 	await expect( radios ).toHaveCount( 4 );
 	await expect( radios.first() ).toBeChecked();
-	expect( await alts( page.locator( '.paynet-wc-method-card img' ) ) ).toEqual( CARD_ICONS );
-	expect( await alts( page.locator( '.paynet-wc-method-cashinvoice img' ) ) ).toEqual( [ 'Cash Invoice' ] );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-method-card img' ) ) ).toEqual( CARD_ICONS );
+	await expect.poll( () => alts( page.locator( '.paynet-wc-method-cashinvoice img' ) ) ).toEqual( [ 'Cash Invoice' ] );
 
 	await mockCreate( request, page );
 	await h.blocksPlaceOrder( page, ids, { email: 'e2e-7b-cash@example.com', method: 'cashinvoice' } );
