@@ -98,6 +98,9 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 		$this->description = $this->get_option( 'description' );
 		if ( in_array( $this->title, self::OLD_DEFAULT_TITLES, true ) ) {
 			$this->title = __( 'Online payment', 'paynet-for-woocommerce' );
+			// The settings field shows the same (current default in the site language), not the stored old value;
+			// saving stores it, and it still counts as the default.
+			$this->settings['title'] = $this->title;
 		}
 		if ( 'You will be redirected to the secure Paynet payment page.' === $this->description ) {
 			$this->description = __( 'You will be redirected to the secure Paynet payment page.', 'paynet-for-woocommerce' );
