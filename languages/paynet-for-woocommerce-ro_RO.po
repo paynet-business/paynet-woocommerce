@@ -46,6 +46,9 @@ msgstr "Paynet: toate"
 msgid "Paid amount differs"
 msgstr "Suma achitată diferă"
 
+msgid "TEST MODE: no real money is charged."
+msgstr "MOD DE TEST: nu se percep bani reali."
+
 msgid "Card"
 msgstr "Card"
 
@@ -80,11 +83,26 @@ msgstr "Card nou"
 msgid "Delete"
 msgstr "Șterge"
 
-msgid "Card, Apple Pay and Google Pay payments through the Paynet payment page."
-msgstr "Plăți cu cardul, Apple Pay și Google Pay prin pagina de plată Paynet."
+msgid "Payments through the Paynet payment page: cards, Apple Pay, Google Pay, Paynet wallet, MIA, Cash Invoice."
+msgstr "Plăți prin pagina de plată Paynet: carduri, Apple Pay, Google Pay, portofelul Paynet, MIA, Cash Invoice."
 
-msgid "TEST MODE: no real money is charged."
-msgstr "MOD DE TEST: nu se percep bani reali."
+msgid "Online payment"
+msgstr "Achitare online"
+
+msgid "You will be redirected to the secure Paynet payment page."
+msgstr "Veți fi redirecționat către pagina securizată de plată Paynet."
+
+msgid "Cards, Apple Pay, Google Pay"
+msgstr "Carduri, Apple Pay, Google Pay"
+
+msgid "Paynet wallet"
+msgstr "Portofel Paynet"
+
+msgid "MIA"
+msgstr "MIA"
+
+msgid "Cash Invoice"
+msgstr "Cash Invoice"
 
 msgid "Enable"
 msgstr "Activare"
@@ -95,20 +113,23 @@ msgstr "Activează Paynet"
 msgid "Title for customers"
 msgstr "Titlu pentru clienți"
 
-msgid "Card, Apple Pay, Google Pay (Paynet)"
-msgstr "Card, Apple Pay, Google Pay (Paynet)"
+msgid "With several payment methods use a general title, for example \"Online payment\"."
+msgstr "Când sunt mai multe metode de plată, folosiți o denumire generală, de exemplu „Achitare online”."
 
 msgid "Description"
 msgstr "Descriere"
 
-msgid "You will be redirected to the secure Paynet payment page."
-msgstr "Veți fi redirecționat către pagina securizată de plată Paynet."
+msgid "Payment methods on the site"
+msgstr "Metode de plată pe site"
 
 msgid "Icons"
 msgstr "Pictograme"
 
-msgid "Shown next to the title at checkout. Show only the methods Paynet has enabled for your sale area."
-msgstr "Se afișează lângă titlu la finalizarea comenzii. Lăsați doar metodele activate de Paynet pentru punctul dvs. de vânzare."
+msgid "Shown next to the title when \"All methods Paynet has enabled for you\" is selected. Show only the methods Paynet has enabled for your sale area. With chosen methods each method shows its own icons."
+msgstr "Se afișează lângă denumire când este selectat „Toate metodele conectate de Paynet”. Afișați doar metodele pe care Paynet le-a conectat pentru punctul dvs. de vânzare. La metodele alese, fiecare metodă are propriile pictograme."
+
+msgid "Replace icons"
+msgstr "Înlocuirea pictogramelor"
 
 msgid "Mode"
 msgstr "Mod"
@@ -182,6 +203,27 @@ msgstr "Dezinstalare"
 msgid "Delete plugin data when the plugin is deleted: settings and saved cards in WordPress (cards stay saved in Paynet). Orders are not changed."
 msgstr "Șterge datele modulului la ștergerea lui: setările și cardurile salvate în WordPress (cardurile rămân salvate în Paynet). Comenzile nu se modifică."
 
+msgid "All methods Paynet has enabled for you"
+msgstr "Toate metodele conectate de Paynet"
+
+msgid "Choose"
+msgstr "Alege"
+
+msgid "All: customers see one \"Online payment\" line and choose the method on the Paynet page. Choose: one method — one line without a choice; two or more — customers choose the method at checkout. Choose only methods Paynet has enabled for your sale area."
+msgstr "Toate: cumpărătorul vede un singur rând „Achitare online” și alege metoda pe pagina Paynet. Alege: o metodă — un rând fără alegere; două sau mai multe — cumpărătorul alege metoda la plasarea comenzii. Alegeți doar metodele pe care Paynet le-a conectat pentru punctul dvs. de vânzare."
+
+msgid "Payment methods on the site: choose at least one method. The previous value is kept."
+msgstr "Metode de plată pe site: alegeți cel puțin o metodă. S-a păstrat valoarea anterioară."
+
+msgid "Replace"
+msgstr "Înlocuiește"
+
+msgid "Restore"
+msgstr "Restabilește"
+
+msgid "Choose your own image from the media library (SVG or PNG; shown 24 px high). A plugin update does not change your choice."
+msgstr "Alegeți propria imagine din biblioteca media (SVG sau PNG; afișată cu înălțimea de 24 px). Actualizarea modulului nu vă schimbă alegerea."
+
 msgid "In test mode you do not need to send this address and notifications do not arrive — see the test mode notice above."
 msgstr "În modul de test nu trebuie să comunicați această adresă, iar notificările nu sosesc — vedeți nota modului de test de mai sus."
 
@@ -239,6 +281,11 @@ msgstr "În mediul de test Paynet este disponibil doar MDL."
 msgid "Enter the API login, password and SaleArea of the selected mode: until then Paynet is not shown to customers."
 msgstr "Introduceți loginul, parola API și SaleArea pentru modul selectat: până atunci Paynet nu este afișat clienților."
 
+#. translators: 1: "Live" or "Test", 2: list of empty fields.
+#, php-format
+msgid "Not saved (%1$s): %2$s."
+msgstr "Nu este salvat (%1$s): %2$s."
+
 msgid "TEST MODE"
 msgstr "MOD DE TEST"
 
@@ -256,6 +303,9 @@ msgstr "O eroare la crearea plății poate fi cauzată de coincidența numărulu
 
 msgid "with another user. The plugin adds a random salt to order numbers; if errors repeat, click \"Regenerate\"."
 msgstr "cu cel al altui utilizator. Modulul adaugă o sare aleatorie la numere; dacă erorile se repetă, apăsați „Generează din nou”."
+
+msgid "Choose an icon"
+msgstr "Alegeți pictograma"
 
 msgid "Could not proceed to payment, please try again."
 msgstr "Nu s-a putut trece la plată, încercați din nou."

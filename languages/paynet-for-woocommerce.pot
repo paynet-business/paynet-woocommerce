@@ -29,7 +29,7 @@ msgstr ""
 msgid "https://paynet.md"
 msgstr ""
 
-#: includes/class-paynet-wc-admin.php:43 includes/class-paynet-wc-gateway.php:65
+#: includes/class-paynet-wc-admin.php:43 includes/class-paynet-wc-gateway.php:85
 msgid "Paynet"
 msgstr ""
 
@@ -49,293 +49,359 @@ msgstr ""
 msgid "Paid amount differs"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:204
+#: includes/class-paynet-wc-blocks.php:78 includes/class-paynet-wc-gateway.php:298
+msgid "TEST MODE: no real money is charged."
+msgstr ""
+
+#: includes/class-paynet-wc-cards.php:217
 msgid "Card"
 msgstr ""
 
 #. translators: %s: card label
-#: includes/class-paynet-wc-cards.php:329
+#: includes/class-paynet-wc-cards.php:342
 #, php-format
 msgid "Paynet: card %s saved for the customer."
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:380
+#: includes/class-paynet-wc-cards.php:393
 msgid "This card cannot be deleted."
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:383 includes/class-paynet-wc-cards.php:434 includes/class-paynet-wc-cards.php:487
+#: includes/class-paynet-wc-cards.php:396 includes/class-paynet-wc-cards.php:447 includes/class-paynet-wc-cards.php:504
 msgid "Could not delete the card, please try again later."
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:432
+#: includes/class-paynet-wc-cards.php:445
 msgid "The card was deleted."
 msgstr ""
 
 #. translators: %s: card label, e.g. "Visa •••• 4242"
-#: includes/class-paynet-wc-cards.php:484
+#: includes/class-paynet-wc-cards.php:501
 #, php-format
 msgid "Do you really want to delete the card %s?"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:485
+#: includes/class-paynet-wc-cards.php:502
 msgid "Yes"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:486
+#: includes/class-paynet-wc-cards.php:503
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:488 includes/class-paynet-wc-cards.php:518
+#: includes/class-paynet-wc-cards.php:505 includes/class-paynet-wc-cards.php:536
 msgid "New card"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:489 includes/class-paynet-wc-cards.php:512
+#: includes/class-paynet-wc-cards.php:506 includes/class-paynet-wc-cards.php:529
 msgid "Delete"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:66
-msgid "Card, Apple Pay and Google Pay payments through the Paynet payment page."
+#: includes/class-paynet-wc-gateway.php:86
+msgid "Payments through the Paynet payment page: cards, Apple Pay, Google Pay, Paynet wallet, MIA, Cash Invoice."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:80 includes/class-paynet-wc-gateway.php:289
-msgid "Card, Apple Pay, Google Pay (Paynet)"
+#: includes/class-paynet-wc-gateway.php:100 includes/class-paynet-wc-gateway.php:463
+msgid "Online payment"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:83 includes/class-paynet-wc-gateway.php:294
+#: includes/class-paynet-wc-gateway.php:106 includes/class-paynet-wc-gateway.php:469
 msgid "You will be redirected to the secure Paynet payment page."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:87
-msgid "TEST MODE: no real money is charged."
+#: includes/class-paynet-wc-gateway.php:210
+msgid "Cards, Apple Pay, Google Pay"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:281
+#: includes/class-paynet-wc-gateway.php:211
+msgid "Paynet wallet"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:212
+msgid "MIA"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:213
+msgid "Cash Invoice"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:455
 msgid "Enable"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:283
+#: includes/class-paynet-wc-gateway.php:457
 msgid "Enable Paynet"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:287
+#: includes/class-paynet-wc-gateway.php:461
 msgid "Title for customers"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:292
+#: includes/class-paynet-wc-gateway.php:464 includes/class-paynet-wc-gateway.php:910
+msgid "With several payment methods use a general title, for example \"Online payment\"."
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:467
 msgid "Description"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:297
+#: includes/class-paynet-wc-gateway.php:472
+msgid "Payment methods on the site"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:477
 msgid "Icons"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:302
-msgid "Shown next to the title at checkout. Show only the methods Paynet has enabled for your sale area."
+#: includes/class-paynet-wc-gateway.php:482
+msgid "Shown next to the title when \"All methods Paynet has enabled for you\" is selected. Show only the methods Paynet has enabled for your sale area. With chosen methods each method shows its own icons."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:305
+#: includes/class-paynet-wc-gateway.php:485
+msgid "Replace icons"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:490
 msgid "Mode"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:308
+#: includes/class-paynet-wc-gateway.php:493 includes/class-paynet-wc-gateway.php:926
 msgid "Test"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:309
+#: includes/class-paynet-wc-gateway.php:494 includes/class-paynet-wc-gateway.php:926
 msgid "Live"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:314
+#: includes/class-paynet-wc-gateway.php:499
 msgid "Test credentials"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:322 includes/class-paynet-wc-gateway.php:343
+#: includes/class-paynet-wc-gateway.php:507 includes/class-paynet-wc-gateway.php:528 includes/class-paynet-wc-gateway.php:914
 msgid "API login"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:326 includes/class-paynet-wc-gateway.php:347
+#: includes/class-paynet-wc-gateway.php:511 includes/class-paynet-wc-gateway.php:532 includes/class-paynet-wc-gateway.php:915
 msgid "API password"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:330 includes/class-paynet-wc-gateway.php:351
+#: includes/class-paynet-wc-gateway.php:515 includes/class-paynet-wc-gateway.php:536 includes/class-paynet-wc-gateway.php:916
 msgid "SaleArea"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:332 includes/class-paynet-wc-gateway.php:353
+#: includes/class-paynet-wc-gateway.php:517 includes/class-paynet-wc-gateway.php:538
 msgid "One sale area — one website: order numbers and the notification address are tied to the sale area."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:335 includes/class-paynet-wc-gateway.php:356
+#: includes/class-paynet-wc-gateway.php:520 includes/class-paynet-wc-gateway.php:541
 msgid "Notification key"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:339
+#: includes/class-paynet-wc-gateway.php:524
 msgid "Live credentials"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:360
+#: includes/class-paynet-wc-gateway.php:545
 msgid "Connection"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:364
+#: includes/class-paynet-wc-gateway.php:549
 msgid "Notifications and options"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:368
+#: includes/class-paynet-wc-gateway.php:553
 msgid "Callback URL"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:372
+#: includes/class-paynet-wc-gateway.php:557
 msgid "Test order-number salt"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:376
+#: includes/class-paynet-wc-gateway.php:561
 msgid "Payment window (minutes)"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:383
+#: includes/class-paynet-wc-gateway.php:568
 msgid "Not longer than WooCommerce \"Hold stock\" — the shorter value is used. Minimum 10 minutes (Paynet does not accept a shorter payment window)."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:386
+#: includes/class-paynet-wc-gateway.php:571
 msgid "Notification IP check"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:388
+#: includes/class-paynet-wc-gateway.php:573
 msgid "Accept notifications only from Paynet IP addresses (turn off behind CDN or proxy)"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:392
+#: includes/class-paynet-wc-gateway.php:577
 msgid "Debug log"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:394
+#: includes/class-paynet-wc-gateway.php:579
 msgid "Write a debug log (WooCommerce → Status → Logs). No personal data is logged."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:398
+#: includes/class-paynet-wc-gateway.php:583
 msgid "Saved cards"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:400
+#: includes/class-paynet-wc-gateway.php:585
 msgid "Let registered customers pay with saved cards. Enable only after Paynet turns on card saving for your sale area."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:404
+#: includes/class-paynet-wc-gateway.php:589
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:406
+#: includes/class-paynet-wc-gateway.php:591
 msgid "Delete plugin data when the plugin is deleted: settings and saved cards in WordPress (cards stay saved in Paynet). Orders are not changed."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:422
+#: includes/class-paynet-wc-gateway.php:613
+msgid "All methods Paynet has enabled for you"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:614
+msgid "Choose"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:620
+msgid "All: customers see one \"Online payment\" line and choose the method on the Paynet page. Choose: one method — one line without a choice; two or more — customers choose the method at checkout. Choose only methods Paynet has enabled for your sale area."
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:640
+msgid "Payment methods on the site: choose at least one method. The previous value is kept."
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:674
+msgid "Replace"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:675
+msgid "Restore"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:681
+msgid "Choose your own image from the media library (SVG or PNG; shown 24 px high). A plugin update does not change your choice."
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:718
 msgid "In test mode you do not need to send this address and notifications do not arrive — see the test mode notice above."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:423
+#: includes/class-paynet-wc-gateway.php:719
 msgid "Send this address to Paynet for your sale area — without it payment notifications are not sent."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:431
+#: includes/class-paynet-wc-gateway.php:727
 msgid "Copy"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:457
+#: includes/class-paynet-wc-gateway.php:753
 msgid "Regenerate"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:458
+#: includes/class-paynet-wc-gateway.php:754
 msgid "Added to order numbers in test mode so they do not collide with other users of the shared test account."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:478
+#: includes/class-paynet-wc-gateway.php:774
 msgid "Fill with test credentials"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:479
+#: includes/class-paynet-wc-gateway.php:775
 msgid "Public credentials of the shared Paynet test account (docs.paynet.md). Click \"Save changes\" afterwards."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:499
+#: includes/class-paynet-wc-gateway.php:795
 msgid "Check connection"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:501
+#: includes/class-paynet-wc-gateway.php:797
 msgid "Signs in to the Paynet API of the selected mode with the login and password entered above (saving is not needed)."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:514
+#: includes/class-paynet-wc-gateway.php:810
 msgid "Not allowed."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:520
+#: includes/class-paynet-wc-gateway.php:816
 msgid "Enter the API login and password."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:525
+#: includes/class-paynet-wc-gateway.php:821
 msgid "Connected."
 msgstr ""
 
 #. translators: %s: error text
-#: includes/class-paynet-wc-gateway.php:529
+#: includes/class-paynet-wc-gateway.php:825
 #, php-format
 msgid "No answer from Paynet: %s"
 msgstr ""
 
 #. translators: 1: HTTP code, 2: Paynet error code, 3: error text
-#: includes/class-paynet-wc-gateway.php:532
+#: includes/class-paynet-wc-gateway.php:828
 #, php-format
 msgid "Error %1$d %2$s: %3$s"
 msgstr ""
 
 #. translators: %s: store currency
-#: includes/class-paynet-wc-gateway.php:609
+#: includes/class-paynet-wc-gateway.php:905
 #, php-format
 msgid "Paynet accepts MDL, USD and EUR. The store currency is %s, so Paynet is not shown to customers."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:611
+#: includes/class-paynet-wc-gateway.php:907
 msgid "Only MDL is available in the Paynet test environment."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:614
+#: includes/class-paynet-wc-gateway.php:924
 msgid "Enter the API login, password and SaleArea of the selected mode: until then Paynet is not shown to customers."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:617
+#. translators: 1: "Live" or "Test", 2: list of empty fields.
+#: includes/class-paynet-wc-gateway.php:926
+#, php-format
+msgid "Not saved (%1$s): %2$s."
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:929
 msgid "TEST MODE"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:618
+#: includes/class-paynet-wc-gateway.php:930
 msgid "The Paynet test account is shared by all developers. Therefore:"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:619
+#: includes/class-paynet-wc-gateway.php:931
 msgid "Payment notifications do not reach your site."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:619
+#: includes/class-paynet-wc-gateway.php:931
 msgid "Paynet sends notifications to one address per sale area, and the test sale area is shared. The order status is updated when the customer returns to your site after payment and by a background check (after 2, 5, 15 and 30 minutes). In live mode notifications arrive once you send the Callback URL to Paynet for your sale area."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:620
+#: includes/class-paynet-wc-gateway.php:932
 msgid "A payment creation error may be caused by an order number collision"
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:620
+#: includes/class-paynet-wc-gateway.php:932
 msgid "with another user. The plugin adds a random salt to order numbers; if errors repeat, click \"Regenerate\"."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:675 includes/class-paynet-wc-payment.php:223
+#: includes/class-paynet-wc-gateway.php:955
+msgid "Choose an icon"
+msgstr ""
+
+#: includes/class-paynet-wc-gateway.php:997 includes/class-paynet-wc-payment.php:224
 msgid "Could not proceed to payment, please try again."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:690
+#: includes/class-paynet-wc-gateway.php:1012
 msgid "Order not found."
 msgstr ""
 
-#: includes/class-paynet-wc-gateway.php:708
+#: includes/class-paynet-wc-gateway.php:1030
 msgid "The payment is being processed. The order status will be updated automatically within a few minutes."
 msgstr ""
 
@@ -352,12 +418,12 @@ msgid "Paynet: payment #%1$s of the old plugin order (Order %2$s) confirmed by t
 msgstr ""
 
 #. translators: 1: paid amount, 2: order amount
-#: includes/class-paynet-wc-legacy.php:213 includes/class-paynet-wc-payment.php:516
+#: includes/class-paynet-wc-legacy.php:213 includes/class-paynet-wc-payment.php:519
 #, php-format
 msgid "Attention: the paid amount (%1$s) is less than the order amount (%2$s). Check whether there was a discount."
 msgstr ""
 
-#: includes/class-paynet-wc-legacy.php:221 includes/class-paynet-wc-payment.php:524
+#: includes/class-paynet-wc-legacy.php:221 includes/class-paynet-wc-payment.php:527
 msgid "Paynet: paid after the order was cancelled — check that the goods are in stock."
 msgstr ""
 
@@ -367,100 +433,100 @@ msgstr ""
 msgid "Paynet: notification or return for the old plugin order (Order %s) — the payment could not be checked through the new API. Check the payment manually in Paynet."
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:134
+#: includes/class-paynet-wc-payment.php:135
 msgid "Could not check the payment status. Please try again in a minute."
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:143
+#: includes/class-paynet-wc-payment.php:144
 msgid "The payment is being processed. Please wait a few minutes before paying again."
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:168
+#: includes/class-paynet-wc-payment.php:169
 msgid "Paynet: the limit of 999 payment attempts for this order is reached. Create a new order."
 msgstr ""
 
 #. translators: %s: Paynet order number
-#: includes/class-paynet-wc-payment.php:197
+#: includes/class-paynet-wc-payment.php:198
 #, php-format
 msgid "Paynet: TECHNICAL_ERROR for Order %s in test mode, retrying with a new attempt number."
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:200
+#: includes/class-paynet-wc-payment.php:201
 msgid "Paynet: in the test environment this error may be caused by an order number that another user of the shared test account already used. Click \"Regenerate\" next to the test order-number salt in the plugin settings and try again."
 msgstr ""
 
 #. translators: 1: HTTP code, 2: Paynet error code, 3: trace ID, 4: error text
-#: includes/class-paynet-wc-payment.php:207
+#: includes/class-paynet-wc-payment.php:208
 #, php-format
 msgid "Paynet: payment was not created. HTTP %1$s, code %2$s, traceId %3$s. %4$s"
 msgstr ""
 
 #. translators: 1: Paynet payment ID, 2: Paynet order number, 3: mode
-#: includes/class-paynet-wc-payment.php:253
+#: includes/class-paynet-wc-payment.php:254
 #, php-format
 msgid "Paynet payment #%1$s created, Order %2$s (%3$s mode)."
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:256
+#: includes/class-paynet-wc-payment.php:257
 msgid "test"
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:256
+#: includes/class-paynet-wc-payment.php:257
 msgid "live"
 msgstr ""
 
 #. translators: %s: order number
-#: includes/class-paynet-wc-payment.php:295
+#: includes/class-paynet-wc-payment.php:297
 #, php-format
 msgid "Order #%s"
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:397
+#: includes/class-paynet-wc-payment.php:400
 msgid "Paynet: the payment was declined or cancelled (status 5). The customer can try again."
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:403
+#: includes/class-paynet-wc-payment.php:406
 msgid "Paynet: the payment window has expired, the order was not paid."
 msgstr ""
 
 #. translators: 1: amount from Paynet, 2: order amount
-#: includes/class-paynet-wc-payment.php:434
+#: includes/class-paynet-wc-payment.php:437
 #, php-format
 msgid "order amount in Paynet %1$s ≠ order amount %2$s"
 msgstr ""
 
 #. translators: 1: paid amount, 2: order amount
-#: includes/class-paynet-wc-payment.php:442
+#: includes/class-paynet-wc-payment.php:445
 #, php-format
 msgid "paid %1$s is more than the order amount %2$s"
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:448
+#: includes/class-paynet-wc-payment.php:451
 msgid "payment ID differs from the created payment"
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:452
+#: includes/class-paynet-wc-payment.php:455
 msgid "notification payment ID differs from the API"
 msgstr ""
 
 #. translators: 1: PaidAmount in the notification, 2: paid amount in the API
-#: includes/class-paynet-wc-payment.php:457
+#: includes/class-paynet-wc-payment.php:460
 #, php-format
 msgid "PaidAmount in the notification %1$s ≠ API %2$s"
 msgstr ""
 
-#: includes/class-paynet-wc-payment.php:480
+#: includes/class-paynet-wc-payment.php:483
 msgid "Paynet: amount mismatch, check manually."
 msgstr ""
 
 #. translators: 1: Paynet payment ID, 2: amount, method and card mask
-#: includes/class-paynet-wc-payment.php:505
+#: includes/class-paynet-wc-payment.php:508
 #, php-format
 msgid "Paynet: payment #%1$s confirmed (%2$s)."
 msgstr ""
 
 #. translators: %s: order number
-#: includes/class-paynet-wc-payment.php:553
+#: includes/class-paynet-wc-payment.php:556
 #, php-format
 msgid "Paynet: check order #%s"
 msgstr ""
@@ -473,21 +539,21 @@ msgstr ""
 msgid "Plugin activation error"
 msgstr ""
 
-#: includes/class-paynet-wc-plugin.php:183
+#: includes/class-paynet-wc-plugin.php:184
 msgid "Settings"
 msgstr ""
 
-#: includes/class-paynet-wc-plugin.php:191
+#: includes/class-paynet-wc-plugin.php:192
 msgid "Paynet for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""
 
 #. translators: %s: minimum WooCommerce version
-#: includes/class-paynet-wc-plugin.php:199
+#: includes/class-paynet-wc-plugin.php:200
 #, php-format
 msgid "Paynet for WooCommerce requires WooCommerce %s or later."
 msgstr ""
 
-#: includes/class-paynet-wc-plugin.php:213
+#: includes/class-paynet-wc-plugin.php:214
 msgid "The old \"Paynet Moldova Gateway\" plugin is active. Deactivate it: both plugins receive payment notifications at the same address."
 msgstr ""
 

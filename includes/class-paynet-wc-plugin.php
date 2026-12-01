@@ -88,6 +88,7 @@ final class Paynet_WC_Plugin {
 		require_once PAYNET_WC_DIR . 'includes/class-paynet-wc-text.php';
 		require_once PAYNET_WC_DIR . 'includes/class-paynet-wc-signature.php';
 		require_once PAYNET_WC_DIR . 'includes/class-paynet-wc-order-body.php';
+		require_once PAYNET_WC_DIR . 'includes/class-paynet-wc-methods.php';
 		require_once PAYNET_WC_DIR . 'includes/class-paynet-wc-api.php';
 		require_once PAYNET_WC_DIR . 'includes/class-paynet-wc-payment.php';
 		require_once PAYNET_WC_DIR . 'includes/class-paynet-wc-refund-rules.php';

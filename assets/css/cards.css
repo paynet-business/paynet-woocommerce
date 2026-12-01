@@ -1,9 +1,14 @@
 /* Paynet: icons next to the method title, saved cards list list under the payment method and the confirmation window (ТЗ разд. 9б). */
 .paynet-wc-cards { list-style: none; margin: .75em 0 0; padding: 0; }
-.paynet-wc-card { display: flex; align-items: center; gap: .75em; margin: .35em 0; }
-.paynet-wc-card label { display: inline-flex; align-items: center; gap: .5em; margin: 0; cursor: pointer; }
-.paynet-wc-card-exp { opacity: .7; }
-.paynet-wc-cards .paynet-wc-card .paynet-wc-card-delete { background: none; background-color: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; min-height: 0; color: inherit; font-weight: normal; text-decoration: underline; cursor: pointer; font-size: .9em; }
+.paynet-wc-card { display: flex; align-items: center; gap: .75em; margin: .4em 0; padding: .55em .8em; max-width: 26em; box-sizing: border-box; border: 1px solid rgba(127, 127, 127, .35); border-radius: 8px; transition: border-color .15s, background-color .15s; }
+/* Saved card tile: brand, masked number, expiry; the chosen one is outlined (classic and Blocks). */
+.paynet-wc-card:has(input:checked) { border-color: currentColor; background-color: rgba(127, 127, 127, .07); }
+.paynet-wc-card label { display: flex; flex: 1; align-items: center; gap: .6em; margin: 0; cursor: pointer; font-weight: normal; }
+.paynet-wc-cards .paynet-wc-card img.paynet-wc-card-brand { display: block; height: 22px; width: auto; max-width: 3.2em; margin: 0; padding: 0; float: none; flex: none; }
+.paynet-wc-card-label { font-weight: 600; letter-spacing: .02em; }
+.paynet-wc-card-new .paynet-wc-card-label { font-weight: normal; }
+.paynet-wc-card-exp { opacity: .65; font-size: .9em; margin-left: auto; }
+.paynet-wc-cards .paynet-wc-card .paynet-wc-card-delete { background: none; background-color: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; min-height: 0; color: inherit; font-weight: normal; text-decoration: underline; cursor: pointer; font-size: .85em; opacity: .75; }
 /* Themes restyle buttons on hover/focus (dark background); keep our text readable. */
 .paynet-wc-cards .paynet-wc-card .paynet-wc-card-delete:hover,
 .paynet-wc-cards .paynet-wc-card .paynet-wc-card-delete:focus,
@@ -13,7 +18,37 @@
 .paynet-wc-modal-box { background: #fff; color: #1e1e1e; max-width: 26em; padding: 1.5em; border-radius: 6px; box-shadow: 0 6px 24px rgba( 0, 0, 0, .25 ); }
 .paynet-wc-modal-box p { margin: 0 0 1em; }
 .paynet-wc-modal-box .button { margin-right: .5em; }
-/* Icons (classic checkout: inside the method label; Blocks: after the title). */
+/* Buttons: a gap between them, "Yes" (deletes) — red, "Cancel" — quiet outline; themes paint every button the same. */
+.paynet-wc-modal-box .button.paynet-wc-modal-yes, .paynet-wc-modal-box .button.paynet-wc-modal-no { margin: 0 .6em 0 0 !important; border-radius: 6px !important; min-width: 6em; }
+.paynet-wc-modal-box .button.paynet-wc-modal-yes, .paynet-wc-modal-box .button.paynet-wc-modal-yes:hover, .paynet-wc-modal-box .button.paynet-wc-modal-yes:focus { background: #c62828 !important; border: 1px solid #c62828 !important; color: #fff !important; }
+.paynet-wc-modal-box .button.paynet-wc-modal-yes:hover { background: #a91f1f !important; border-color: #a91f1f !important; }
+.paynet-wc-modal-box .button.paynet-wc-modal-no, .paynet-wc-modal-box .button.paynet-wc-modal-no:hover, .paynet-wc-modal-box .button.paynet-wc-modal-no:focus { background: transparent !important; border: 1px solid #8c8f94 !important; color: #1e1e1e !important; }
+.paynet-wc-modal-box .button.paynet-wc-modal-no:hover { background: #f0f0f1 !important; }
+/* Icons (classic checkout: inside the method label; Blocks: after the title; method list: after each method). ТЗ этап 7б:
+   icons differ in size and proportions → aligned by height (24 px of visible mark), width auto. */
 .paynet-wc-label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5em; width: 100%; }
 .paynet-wc-icons { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35em; margin-left: auto; }
-.paynet-wc-icons img.paynet-wc-icon, .payment_method_paynet_wc .paynet-wc-icons img { display: inline-block; height: 24px; width: auto; max-height: 24px; margin: 0; float: none; vertical-align: middle; }
+.paynet-wc-icons img.paynet-wc-icon, .payment_method_paynet_wc .paynet-wc-icons img { display: inline-block; height: 24px; width: auto; max-height: none; max-width: none; margin: 0; padding: 0; float: none; vertical-align: middle; box-sizing: border-box; }
+/* Google Pay Acceptance Mark: the file has a ≈23 % clear space on every side (brand rules: keep it, do not crop) —
+   draw it 44 px high so the mark itself is ≈24 px, and let the clear space overlap the neighbours. */
+.paynet-wc-icons img.paynet-wc-icon-googlepay:not(.paynet-wc-icon-custom), .payment_method_paynet_wc .paynet-wc-icons img.paynet-wc-icon-googlepay:not(.paynet-wc-icon-custom) { height: 44px; margin: -10px -10px; }
+/* Dark text on a transparent background (Visa, the "mia" caption) — a light plate keeps it readable on dark themes. */
+.paynet-wc-icons img.paynet-wc-icon-visa:not(.paynet-wc-icon-custom), .paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom), .paynet-wc-icons img.paynet-wc-icon-cashinvoice:not(.paynet-wc-icon-custom) { background: #fff; border-radius: 4px; padding: 3px 4px; }
+/* Even visual weight in a row: solid wordmarks (VISA, "mia") would dominate at full height. Plate 2 px.
+   Visa ≈ 16 px of mark, MIA ≈ 18 px; Mastercard, Paynet, Cash Invoice — 24 px; Apple Pay / Google Pay untouched. */
+.paynet-wc-icons img.paynet-wc-icon-visa:not(.paynet-wc-icon-custom) { height: 20px; padding: 2px 4px; }
+.paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom) { height: 22px; padding: 2px 4px; }
+.paynet-wc-icons img.paynet-wc-icon-cashinvoice:not(.paynet-wc-icon-custom) { padding: 2px; }
+/* Method choice (two or more methods). */
+.paynet-wc-methods { list-style: none; margin: .75em 0 0; padding: 0; }
+.paynet-wc-method { margin: .5em 0; }
+.paynet-wc-method > label { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; margin: 0; cursor: pointer; }
+.paynet-wc-method .paynet-wc-cards { margin: .25em 0 .5em 1.75em; }
+/* Icons right after the method name (not pushed to the right edge, which on wide screens tears them from the label). */
+.paynet-wc-method .paynet-wc-icons { margin-left: 0; }
+/* Inner radios follow the theme text colour and size instead of small browser-blue ones; the label stays clickable. */
+.paynet-wc-method > label input[type="radio"], .paynet-wc-card label input[type="radio"] { accent-color: currentColor; width: 1.35em; height: 1.35em; margin: 0; flex: none; cursor: pointer; }
+/* Test mode notice: a separate badge (classic checkout and Checkout block). */
+.paynet-wc-test-badge-wrap { margin: 0 0 .5em; }
+.paynet-wc-test-badge { display: inline-block; background: #fcf0a3; color: #1e1e1e; border-radius: 4px; padding: .15em .5em; font-size: .9em; font-weight: 600; line-height: 1.5; }
+.paynet-wc-method:not(.is-selected) .paynet-wc-cards { display: none; }

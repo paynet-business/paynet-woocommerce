@@ -75,7 +75,13 @@ final class Paynet_WC_Blocks extends AbstractPaymentMethodType {
 		return array(
 			'title'       => $this->gateway ? $this->gateway->title : $this->get_setting( 'title' ),
 			'description' => $this->gateway ? $this->gateway->description : $this->get_setting( 'description' ),
+			'testBadge'   => $this->gateway && $this->gateway->is_test_mode() ? __( 'TEST MODE: no real money is charged.', 'paynet-for-woocommerce' ) : '',
 			'icons'       => $this->gateway ? $this->gateway->icons() : array(),
+			// Method choice (two or more methods chosen in the settings; ТЗ этап 7б), else [].
+			'methods'     => $this->gateway ? $this->gateway->checkout_methods() : array(),
+			// Saved cards without a method choice: "all" or only "cards".
+			'newCardIcon' => Paynet_WC_Cards::brand_icon( 'new' ),
+			'cardsAlone'  => $this->gateway ? $this->gateway->cards_without_choice() : true,
 			'supports'    => $this->gateway ? array_values( $this->gateway->supports ) : array( 'products' ),
 			// Saved cards of the logged-in customer (no CardLinkHash in the browser; ТЗ разд. 9б).
 			'cards'       => $this->gateway && is_user_logged_in() ? $this->gateway->cards()->list_for_checkout( get_current_user_id() ) : array(),

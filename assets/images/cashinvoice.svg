@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="74 230 304 282" width="26" height="24" role="img" aria-label="Cash Invoice">
+<title>Cash Invoice</title>
+<!-- Mark from the Cash Invoice logo (Paynet file, 01.12.2026) without the "cash invoice" caption: unreadable at 24 px, the method name is shown next to it. -->
+<g fill="none" stroke="#EA6D6B" stroke-width="10" stroke-linejoin="round">
+<path d="M283 240 L370 296 L262 457 L175 401 Z" fill="#fff"/>
+</g>
+<circle cx="312" cy="294" r="8" fill="#EA6D6B"/>
+<path fill="#EA6D6B" d="M128 392 C150 362 168 342 196 332 C222 323 246 322 266 326 C282 330 288 346 282 362 L262 404 C254 422 238 436 218 446 L160 474 Z"/>
+<path fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M214 388 C226 372 240 364 256 362 C272 361 278 374 270 390 L252 420"/>
+<path fill="#EA6D6B" d="M82 412 L120 398 L147 490 L109 504 Z"/>
+</svg>

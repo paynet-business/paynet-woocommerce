@@ -1,8 +1,8 @@
 # Paynet for WooCommerce
 
-WooCommerce payment gateway for the Paynet Ecom API (card, Apple Pay, Google Pay via the Paynet payment page).
+WooCommerce payment gateway for the Paynet Ecom API (cards, Apple Pay, Google Pay, Paynet wallet, MIA, Cash Invoice via the Paynet payment page).
 
-Status: **stage 7 — release candidate 1.0.0, final test run on the installation archive** (payments, refunds, saved cards, switching from the old plugin, EN/RU/RO). Description for WordPress.org: `readme.txt`.
+Status: **stage 7б — payment methods on the site and own icons, in 1.0.0 before WordPress.org** (payments, refunds, saved cards, switching from the old plugin, EN/RU/RO). Description for WordPress.org: `readme.txt`.
 
 ## Try it without installing anything
 
@@ -22,6 +22,12 @@ GitHub → **Actions** → latest run of **CI**:
 composer install && vendor/bin/phpunit          # unit tests
 cd e2e && npm install && npx wp-env start --config ../.wp-env.json && npx playwright test
 ```
+
+### Payment methods and icons (stage 7б)
+
+- Setting **Payment methods on the site** (`methods`): `all` (default → `MoneyType: All`) or the chosen ids `card,paynet,mia,cashinvoice` → `Card`, `Paynet`, `MIA`, `CashInvoice`. Two or more → the customer chooses at checkout (`paynet_wc_method`); the choice is stored in order meta `_paynet_method` and is part of the request hash, so paying again with another method creates a new attempt.
+- Saved cards (`CardLinkHash`) are sent only for `all` and `card`.
+- Icons: `assets/images/*.svg` (Apple Pay and Google Pay — official marks, do not edit). The merchant can replace any icon from the media library (`icon_replace`). Filters: `paynet_wc_icon_url( $url, $id )`, `paynet_wc_icons( $icons, $context )`.
 
 ### Translations
 

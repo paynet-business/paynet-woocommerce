@@ -285,4 +285,17 @@ final class OrderBodyTest extends TestCase {
 		$this->assertSame( Paynet_WC_Order_Body::content_hash( $a ), Paynet_WC_Order_Body::content_hash( $b ) );
 		$this->assertNotSame( Paynet_WC_Order_Body::content_hash( $a ), Paynet_WC_Order_Body::content_hash( $c ) );
 	}
+
+	public function test_7b_money_type_from_method_and_unknown_is_all() {
+		foreach ( array( 'Card' => 'Card', 'card' => 'Card', 'MIA' => 'MIA', 'Paynet' => 'Paynet', 'CashInvoice' => 'CashInvoice', 'All' => 'All', '' => 'All', 'CARD,MIA_QR' => 'All', 'APPLEPAY' => 'All' ) as $in => $out ) {
+			$b = Paynet_WC_Order_Body::build( $this->data( array( 'money_type' => $in ) ) );
+			$this->assertSame( $out, $b['MoneyType'], (string) $in );
+		}
+	}
+
+	public function test_7b_changing_method_changes_content_hash() {
+		$a = Paynet_WC_Order_Body::build( $this->data( array( 'money_type' => 'Card' ) ) );
+		$b = Paynet_WC_Order_Body::build( $this->data( array( 'money_type' => 'MIA' ) ) );
+		$this->assertNotSame( Paynet_WC_Order_Body::content_hash( $a ), Paynet_WC_Order_Body::content_hash( $b ) );
+	}
 }

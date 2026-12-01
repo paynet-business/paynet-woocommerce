@@ -36,6 +36,8 @@ const addCard = ( request, user, card ) => helper( request, 'POST', `/cards/${ u
 const markPaid = ( request, id, data ) => helper( request, 'POST', `/order/${ id }/paid`, data );
 const paynetPayment = ( request, id ) => helper( request, 'GET', `/paynet/${ id }` );
 const createUser = ( request, login, pass ) => helper( request, 'POST', '/user', { login, pass } );
+// Body of the last `POST /api/order` the plugin sent (stage 7б: MoneyType, CardLinkHash).
+const lastOrderRequest = async ( request ) => ( await log( request ) ).requests.filter( ( r ) => 'POST' === r.method && r.path === '/api/order' ).pop();
 
 function chisinau( minutesAhead ) {
 	const parts = Object.fromEntries( new Intl.DateTimeFormat( 'en-GB', {
@@ -215,6 +217,9 @@ async function classicPlaceOrder( page, ids, opts = {} ) {
 	}
 	await expect( page.locator( 'li.payment_method_paynet_wc' ) ).toContainText( 'Paynet' );
 	await waitUnblocked( page );
+	if ( opts.method ) {
+		await page.locator( `input[name="paynet_wc_method"][value="${ opts.method }"]` ).check(); // Stage 7б: method choice.
+	}
 	if ( opts.card ) {
 		await page.locator( '.paynet-wc-card', { hasText: opts.card } ).locator( 'input' ).check(); // Saved card or "New card".
 	}
@@ -222,7 +227,7 @@ async function classicPlaceOrder( page, ids, opts = {} ) {
 }
 
 // Block checkout (WooCommerce Cart & Checkout blocks).
-async function blocksPlaceOrder( page, ids, { email = 'e2e-blocks@example.com' } = {} ) {
+async function blocksPlaceOrder( page, ids, { email = 'e2e-blocks@example.com', method = null, title = 'Online payment' } = {} ) {
 	await page.goto( '/?page_id=' + ids.blocks_checkout );
 	await page.waitForSelector( '.wc-block-checkout', { timeout: 30000 } );
 	await fillIfVisible( page, '#email', email );
@@ -245,10 +250,13 @@ async function blocksPlaceOrder( page, ids, { email = 'e2e-blocks@example.com' }
 		await fillIfVisible( page, `#${ prefix }-postcode`, '2001' );
 		await fillIfVisible( page, `#${ prefix }-phone`, '37360000000' );
 	}
-	await expect( page.getByText( 'Card, Apple Pay, Google Pay (Paynet)' ).first() ).toBeVisible();
+	await expect( page.getByText( title ).first() ).toBeVisible();
 	const radio = page.locator( '#radio-control-wc-payment-method-options-paynet_wc' );
 	if ( ( await radio.count() ) && ( await radio.isVisible() ) ) {
 		await radio.check();
+	}
+	if ( method ) {
+		await page.locator( `input[name="paynet_wc_method"][value="${ method }"]` ).check(); // Stage 7б: method choice.
 	}
 	await page.waitForTimeout( 1000 );
 	await page.locator( '.wc-block-components-checkout-place-order-button' ).click();
@@ -312,5 +320,5 @@ function sharedState() {
 module.exports = {
 	sharedState,
 	API, TEST_CREDS, NOTIFY_KEY, CARD, CARD_MC, cards, clearCards, addCard, markPaid, paynetPayment, createUser, setup, helperState, occupyOrder, order, latestOrder, runChecks, setMocks, setOptions, setMeta, log, createOrder,
-	notification, sendNotification, payOnPaynet, blockReturn, waitFor, classicPlaceOrder, blocksPlaceOrder, addToCart, login, paidStatus, waitUnblocked,
+	lastOrderRequest, notification, sendNotification, payOnPaynet, blockReturn, waitFor, classicPlaceOrder, blocksPlaceOrder, addToCart, login, paidStatus, waitUnblocked,
 };

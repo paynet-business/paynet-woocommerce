@@ -405,6 +405,33 @@ add_action(
 				},
 			)
 		);
+		// Stage 7б: an image in the media library for "Replace icons" (a WordPress logo PNG shipped with core).
+		register_rest_route(
+			$ns,
+			'/attachment',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => $open,
+				'callback'            => static function () {
+					$src    = ABSPATH . 'wp-admin/images/w-logo-blue.png';
+					$upload = wp_upload_dir();
+					$dest   = trailingslashit( $upload['path'] ) . 'e2e-icon-' . wp_rand( 1000, 9999 ) . '.png';
+					copy( $src, $dest );
+					$id = wp_insert_attachment(
+						array(
+							'post_mime_type' => 'image/png',
+							'post_title'     => 'E2E icon',
+							'post_status'    => 'inherit',
+						),
+						$dest
+					);
+					return array(
+						'id'  => (int) $id,
+						'url' => wp_get_attachment_url( $id ),
+					);
+				},
+			)
+		);
 		// Stage 6: which card / wallet icons WooCommerce itself ships (for the icons decision).
 		register_rest_route(
 			$ns,

@@ -46,6 +46,9 @@ msgstr "Paynet: все"
 msgid "Paid amount differs"
 msgstr "Сумма оплаты отличается"
 
+msgid "TEST MODE: no real money is charged."
+msgstr "ТЕСТОВЫЙ РЕЖИМ: реальные деньги не списываются."
+
 msgid "Card"
 msgstr "Карта"
 
@@ -80,11 +83,26 @@ msgstr "Новая карта"
 msgid "Delete"
 msgstr "Удалить"
 
-msgid "Card, Apple Pay and Google Pay payments through the Paynet payment page."
-msgstr "Оплата картой, Apple Pay и Google Pay через страницу оплаты Paynet."
+msgid "Payments through the Paynet payment page: cards, Apple Pay, Google Pay, Paynet wallet, MIA, Cash Invoice."
+msgstr "Оплата через страницу оплаты Paynet: карты, Apple Pay, Google Pay, кошелёк Paynet, MIA, Cash Invoice."
 
-msgid "TEST MODE: no real money is charged."
-msgstr "ТЕСТОВЫЙ РЕЖИМ: реальные деньги не списываются."
+msgid "Online payment"
+msgstr "Оплата онлайн"
+
+msgid "You will be redirected to the secure Paynet payment page."
+msgstr "Вы перейдёте на защищённую страницу оплаты Paynet."
+
+msgid "Cards, Apple Pay, Google Pay"
+msgstr "Карты, Apple Pay, Google Pay"
+
+msgid "Paynet wallet"
+msgstr "Кошелёк Paynet"
+
+msgid "MIA"
+msgstr "MIA"
+
+msgid "Cash Invoice"
+msgstr "Cash Invoice"
 
 msgid "Enable"
 msgstr "Включить"
@@ -95,20 +113,23 @@ msgstr "Включить Paynet"
 msgid "Title for customers"
 msgstr "Название для покупателя"
 
-msgid "Card, Apple Pay, Google Pay (Paynet)"
-msgstr "Карта, Apple Pay, Google Pay (Paynet)"
+msgid "With several payment methods use a general title, for example \"Online payment\"."
+msgstr "При нескольких способах оплаты используйте общее название, например «Оплата онлайн»."
 
 msgid "Description"
 msgstr "Описание"
 
-msgid "You will be redirected to the secure Paynet payment page."
-msgstr "Вы перейдёте на защищённую страницу оплаты Paynet."
+msgid "Payment methods on the site"
+msgstr "Способы оплаты на сайте"
 
 msgid "Icons"
 msgstr "Значки"
 
-msgid "Shown next to the title at checkout. Show only the methods Paynet has enabled for your sale area."
-msgstr "Показываются рядом с названием при оформлении заказа. Оставьте только способы, которые Paynet включил для вашей торговой точки."
+msgid "Shown next to the title when \"All methods Paynet has enabled for you\" is selected. Show only the methods Paynet has enabled for your sale area. With chosen methods each method shows its own icons."
+msgstr "Показываются рядом с названием, когда выбрано «Все, что подключено Paynet». Показывайте только способы, которые Paynet подключил для вашей торговой точки. При выбранных способах у каждого способа свои значки."
+
+msgid "Replace icons"
+msgstr "Замена значков"
 
 msgid "Mode"
 msgstr "Режим"
@@ -182,6 +203,27 @@ msgstr "Удаление плагина"
 msgid "Delete plugin data when the plugin is deleted: settings and saved cards in WordPress (cards stay saved in Paynet). Orders are not changed."
 msgstr "Удалять данные плагина при его удалении: настройки и сохранённые карты в WordPress (в Paynet карты остаются). Заказы не изменяются."
 
+msgid "All methods Paynet has enabled for you"
+msgstr "Все, что подключено Paynet"
+
+msgid "Choose"
+msgstr "Выбрать"
+
+msgid "All: customers see one \"Online payment\" line and choose the method on the Paynet page. Choose: one method — one line without a choice; two or more — customers choose the method at checkout. Choose only methods Paynet has enabled for your sale area."
+msgstr "Все: покупатель видит одну строку «Оплата онлайн» и выбирает способ на странице Paynet. Выбрать: один способ — одна строка без выбора; два и больше — покупатель выбирает способ при оформлении заказа. Выбирайте только способы, которые Paynet подключил для вашей торговой точки."
+
+msgid "Payment methods on the site: choose at least one method. The previous value is kept."
+msgstr "Способы оплаты на сайте: выберите хотя бы один способ. Сохранено прежнее значение."
+
+msgid "Replace"
+msgstr "Заменить"
+
+msgid "Restore"
+msgstr "Вернуть"
+
+msgid "Choose your own image from the media library (SVG or PNG; shown 24 px high). A plugin update does not change your choice."
+msgstr "Выберите своё изображение из медиатеки (SVG или PNG; показывается высотой 24 px). Обновление плагина не меняет ваш выбор."
+
 msgid "In test mode you do not need to send this address and notifications do not arrive — see the test mode notice above."
 msgstr "В тестовом режиме сообщать адрес не нужно и уведомления не приходят — см. подсказку тестового режима выше."
 
@@ -239,6 +281,11 @@ msgstr "В тестовой среде Paynet доступна только MDL.
 msgid "Enter the API login, password and SaleArea of the selected mode: until then Paynet is not shown to customers."
 msgstr "Введите API-логин, пароль и SaleArea выбранного режима: до этого Paynet не показывается покупателям."
 
+#. translators: 1: "Live" or "Test", 2: list of empty fields.
+#, php-format
+msgid "Not saved (%1$s): %2$s."
+msgstr "Не сохранено (%1$s): %2$s."
+
 msgid "TEST MODE"
 msgstr "ТЕСТОВЫЙ РЕЖИМ"
 
@@ -256,6 +303,9 @@ msgstr "Ошибка при создании платежа может быть 
 
 msgid "with another user. The plugin adds a random salt to order numbers; if errors repeat, click \"Regenerate\"."
 msgstr "с другим пользователем. Плагин добавляет к номерам случайную соль; при повторяющихся ошибках нажмите «Сгенерировать заново»."
+
+msgid "Choose an icon"
+msgstr "Выберите значок"
 
 msgid "Could not proceed to payment, please try again."
 msgstr "Не удалось перейти к оплате, попробуйте ещё раз."
