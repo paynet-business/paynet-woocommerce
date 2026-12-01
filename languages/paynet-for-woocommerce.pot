@@ -53,47 +53,47 @@ msgstr ""
 msgid "TEST MODE: no real money is charged."
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:204
+#: includes/class-paynet-wc-cards.php:217
 msgid "Card"
 msgstr ""
 
 #. translators: %s: card label
-#: includes/class-paynet-wc-cards.php:329
+#: includes/class-paynet-wc-cards.php:342
 #, php-format
 msgid "Paynet: card %s saved for the customer."
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:380
+#: includes/class-paynet-wc-cards.php:393
 msgid "This card cannot be deleted."
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:383 includes/class-paynet-wc-cards.php:434 includes/class-paynet-wc-cards.php:491
+#: includes/class-paynet-wc-cards.php:396 includes/class-paynet-wc-cards.php:447 includes/class-paynet-wc-cards.php:504
 msgid "Could not delete the card, please try again later."
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:432
+#: includes/class-paynet-wc-cards.php:445
 msgid "The card was deleted."
 msgstr ""
 
 #. translators: %s: card label, e.g. "Visa •••• 4242"
-#: includes/class-paynet-wc-cards.php:488
+#: includes/class-paynet-wc-cards.php:501
 #, php-format
 msgid "Do you really want to delete the card %s?"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:489
+#: includes/class-paynet-wc-cards.php:502
 msgid "Yes"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:490
+#: includes/class-paynet-wc-cards.php:503
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:492 includes/class-paynet-wc-cards.php:522
+#: includes/class-paynet-wc-cards.php:505 includes/class-paynet-wc-cards.php:536
 msgid "New card"
 msgstr ""
 
-#: includes/class-paynet-wc-cards.php:493 includes/class-paynet-wc-cards.php:516
+#: includes/class-paynet-wc-cards.php:506 includes/class-paynet-wc-cards.php:529
 msgid "Delete"
 msgstr ""
 

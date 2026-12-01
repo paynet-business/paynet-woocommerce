@@ -188,9 +188,22 @@ class Paynet_WC_Cards {
 				'label'   => self::label( $token ),
 				'expiry'  => sprintf( '%02d/%s', (int) $token->get_expiry_month(), substr( (string) $token->get_expiry_year(), -2 ) ),
 				'default' => 0 === $i,
+				'brand'   => self::brand_icon( $token->get_card_type() ),
 			);
 		}
 		return $list;
+	}
+
+	/**
+	 * Brand picture of a saved card (plugin files; "new card" — a dashed card with a plus).
+	 *
+	 * @param string $type visa|mastercard|card|new.
+	 * @return string URL.
+	 */
+	public static function brand_icon( $type ) {
+		$type = in_array( $type, array( 'visa', 'mastercard', 'new' ), true ) ? $type : 'card';
+		$file = 'new' === $type ? 'card-new' : $type;
+		return PAYNET_WC_URL . 'assets/images/' . $file . '.svg?ver=' . PAYNET_WC_VERSION;
 	}
 
 	/**
@@ -507,19 +520,21 @@ class Paynet_WC_Cards {
 		echo '<ul class="paynet-wc-cards">';
 		foreach ( $list as $card ) {
 			printf(
-				'<li class="paynet-wc-card"><label><input type="radio" name="%1$s" value="%2$d"%3$s> <span class="paynet-wc-card-label">%4$s</span> <span class="paynet-wc-card-exp">%5$s</span></label> <button type="button" class="paynet-wc-card-delete" data-token="%2$d" data-label="%4$s">%6$s</button></li>',
+				'<li class="paynet-wc-card"><label><input type="radio" name="%1$s" value="%2$d"%3$s> <img class="paynet-wc-card-brand" src="%7$s" alt="" /> <span class="paynet-wc-card-label">%4$s</span> <span class="paynet-wc-card-exp">%5$s</span></label> <button type="button" class="paynet-wc-card-delete" data-token="%2$d" data-label="%4$s">%6$s</button></li>',
 				esc_attr( self::FIELD ),
 				(int) $card['id'],
 				$card['default'] ? ' checked' : '',
 				esc_html( $card['label'] ),
 				'99' === substr( $card['expiry'], -2 ) ? '' : esc_html( $card['expiry'] ),
-				esc_html__( 'Delete', 'paynet-for-woocommerce' )
+				esc_html__( 'Delete', 'paynet-for-woocommerce' ),
+				esc_url( $card['brand'] )
 			);
 		}
 		printf(
-			'<li class="paynet-wc-card paynet-wc-card-new"><label><input type="radio" name="%1$s" value="new"> <span class="paynet-wc-card-label">%2$s</span></label></li></ul>',
+			'<li class="paynet-wc-card paynet-wc-card-new"><label><input type="radio" name="%1$s" value="new"> <img class="paynet-wc-card-brand" src="%3$s" alt="" /> <span class="paynet-wc-card-label">%2$s</span></label></li></ul>',
 			esc_attr( self::FIELD ),
-			esc_html__( 'New card', 'paynet-for-woocommerce' )
+			esc_html__( 'New card', 'paynet-for-woocommerce' ),
+			esc_url( self::brand_icon( 'new' ) )
 		);
 	}
 

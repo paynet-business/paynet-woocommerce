@@ -1,9 +1,14 @@
 /* Paynet: icons next to the method title, saved cards list list under the payment method and the confirmation window (ТЗ разд. 9б). */
 .paynet-wc-cards { list-style: none; margin: .75em 0 0; padding: 0; }
-.paynet-wc-card { display: flex; align-items: center; gap: .75em; margin: .35em 0; }
-.paynet-wc-card label { display: inline-flex; align-items: center; gap: .5em; margin: 0; cursor: pointer; }
-.paynet-wc-card-exp { opacity: .7; }
-.paynet-wc-cards .paynet-wc-card .paynet-wc-card-delete { background: none; background-color: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; min-height: 0; color: inherit; font-weight: normal; text-decoration: underline; cursor: pointer; font-size: .9em; }
+.paynet-wc-card { display: flex; align-items: center; gap: .75em; margin: .4em 0; padding: .55em .8em; max-width: 26em; box-sizing: border-box; border: 1px solid rgba(127, 127, 127, .35); border-radius: 8px; transition: border-color .15s, background-color .15s; }
+/* Saved card tile: brand, masked number, expiry; the chosen one is outlined (classic and Blocks). */
+.paynet-wc-card:has(input:checked) { border-color: currentColor; background-color: rgba(127, 127, 127, .07); }
+.paynet-wc-card label { display: flex; flex: 1; align-items: center; gap: .6em; margin: 0; cursor: pointer; font-weight: normal; }
+.paynet-wc-cards .paynet-wc-card img.paynet-wc-card-brand { display: block; height: 22px; width: auto; max-width: 3.2em; margin: 0; padding: 0; float: none; flex: none; }
+.paynet-wc-card-label { font-weight: 600; letter-spacing: .02em; }
+.paynet-wc-card-new .paynet-wc-card-label { font-weight: normal; }
+.paynet-wc-card-exp { opacity: .65; font-size: .9em; margin-left: auto; }
+.paynet-wc-cards .paynet-wc-card .paynet-wc-card-delete { background: none; background-color: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; min-height: 0; color: inherit; font-weight: normal; text-decoration: underline; cursor: pointer; font-size: .85em; opacity: .75; }
 /* Themes restyle buttons on hover/focus (dark background); keep our text readable. */
 .paynet-wc-cards .paynet-wc-card .paynet-wc-card-delete:hover,
 .paynet-wc-cards .paynet-wc-card .paynet-wc-card-delete:focus,

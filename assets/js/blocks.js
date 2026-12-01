@@ -60,7 +60,7 @@
 			} );
 		}
 
-		function radio( value, label, extra ) {
+		function radio( value, label, extra, brand ) {
 			return el( 'label', null,
 				el( 'input', {
 					type: 'radio',
@@ -70,6 +70,7 @@
 					onChange: function () { props.onSelect( value ); }
 				} ),
 				' ',
+				brand ? el( 'img', { className: 'paynet-wc-card-brand', src: brand, alt: '' } ) : null,
 				el( 'span', { className: 'paynet-wc-card-label' }, label ),
 				extra ? el( 'span', { className: 'paynet-wc-card-exp' }, ' ' + extra ) : null
 			);
@@ -78,7 +79,7 @@
 		var items = cards.map( function ( card ) {
 			var exp = /99$/.test( card.expiry ) ? '' : card.expiry;
 			return el( 'li', { className: 'paynet-wc-card', key: card.id },
-				radio( String( card.id ), card.label, exp ),
+				radio( String( card.id ), card.label, exp, card.brand ),
 				el( 'button', {
 					type: 'button',
 					className: 'paynet-wc-card-delete',
@@ -88,7 +89,7 @@
 				}, text.delete || 'Delete' )
 			);
 		} );
-		items.push( el( 'li', { className: 'paynet-wc-card paynet-wc-card-new', key: 'new' }, radio( 'new', text.newCard || 'New card' ) ) );
+		items.push( el( 'li', { className: 'paynet-wc-card paynet-wc-card-new', key: 'new' }, radio( 'new', text.newCard || 'New card', '', data.newCardIcon ) ) );
 
 		return el( 'div', null,
 			el( 'ul', { className: 'paynet-wc-cards' }, items ),
