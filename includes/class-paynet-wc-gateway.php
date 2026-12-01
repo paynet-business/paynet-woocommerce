@@ -910,7 +910,20 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 			echo '<div class="notice notice-warning inline paynet-wc-title-notice"><p>' . esc_html__( 'With several payment methods use a general title, for example "Online payment".', 'paynet-for-woocommerce' ) . '</p></div>';
 		}
 		if ( ! $this->is_configured() ) {
-			echo '<div class="notice notice-info inline paynet-wc-config-notice"><p>' . esc_html__( 'Enter the API login, password and SaleArea of the selected mode: until then Paynet is not shown to customers.', 'paynet-for-woocommerce' ) . '</p></div>';
+			$names   = array(
+				'username'  => __( 'API login', 'paynet-for-woocommerce' ),
+				'password'  => __( 'API password', 'paynet-for-woocommerce' ),
+				'sale_area' => __( 'SaleArea', 'paynet-for-woocommerce' ),
+			);
+			$missing = array();
+			foreach ( $names as $field => $label ) {
+				if ( '' === $this->credential( $field ) ) {
+					$missing[] = $label;
+				}
+			}
+			echo '<div class="notice notice-info inline paynet-wc-config-notice"><p>' . esc_html__( 'Enter the API login, password and SaleArea of the selected mode: until then Paynet is not shown to customers.', 'paynet-for-woocommerce' );
+			/* translators: 1: "Live" or "Test", 2: list of empty fields. */
+			echo ' ' . esc_html( sprintf( __( 'Not saved (%1$s): %2$s.', 'paynet-for-woocommerce' ), $this->is_test_mode() ? __( 'Test', 'paynet-for-woocommerce' ) : __( 'Live', 'paynet-for-woocommerce' ), implode( ', ', $missing ) ) ) . '</p></div>';
 		}
 		if ( $this->is_test_mode() ) {
 			echo '<div class="notice notice-warning inline paynet-wc-test-notice"><p><strong>' . esc_html__( 'TEST MODE', 'paynet-for-woocommerce' ) . '</strong></p>';

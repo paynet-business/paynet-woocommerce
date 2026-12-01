@@ -281,6 +281,11 @@ msgstr "В тестовой среде Paynet доступна только MDL.
 msgid "Enter the API login, password and SaleArea of the selected mode: until then Paynet is not shown to customers."
 msgstr "Введите API-логин, пароль и SaleArea выбранного режима: до этого Paynet не показывается покупателям."
 
+#. translators: 1: "Live" or "Test", 2: list of empty fields.
+#, php-format
+msgid "Not saved (%1$s): %2$s."
+msgstr "Не сохранено (%1$s): %2$s."
+
 msgid "TEST MODE"
 msgstr "ТЕСТОВЫЙ РЕЖИМ"
 
