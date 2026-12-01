@@ -23,8 +23,11 @@
 .paynet-wc-icons img.paynet-wc-icon-googlepay:not(.paynet-wc-icon-custom), .payment_method_paynet_wc .paynet-wc-icons img.paynet-wc-icon-googlepay:not(.paynet-wc-icon-custom) { height: 44px; margin: -10px -10px; }
 /* Dark text on a transparent background (Visa, the "mia" caption) — a light plate keeps it readable on dark themes. */
 .paynet-wc-icons img.paynet-wc-icon-visa:not(.paynet-wc-icon-custom), .paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom), .paynet-wc-icons img.paynet-wc-icon-cashinvoice:not(.paynet-wc-icon-custom) { background: #fff; border-radius: 4px; padding: 3px 4px; }
-/* MIA: horizontal lockup (mark + "mia" in one row) — the plate keeps 2 px so the caption stays readable. */
-.paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom) { padding: 2px 4px; }
+/* Even visual weight in a row: solid wordmarks (VISA, "mia") would dominate at full height. Plate 2 px.
+   Visa ≈ 16 px of mark, MIA ≈ 18 px; Mastercard, Paynet, Cash Invoice — 24 px; Apple Pay / Google Pay untouched. */
+.paynet-wc-icons img.paynet-wc-icon-visa:not(.paynet-wc-icon-custom) { height: 20px; padding: 2px 4px; }
+.paynet-wc-icons img.paynet-wc-icon-mia:not(.paynet-wc-icon-custom) { height: 22px; padding: 2px 4px; }
+.paynet-wc-icons img.paynet-wc-icon-cashinvoice:not(.paynet-wc-icon-custom) { padding: 2px; }
 /* Method choice (two or more methods). */
 .paynet-wc-methods { list-style: none; margin: .75em 0 0; padding: 0; }
 .paynet-wc-method { margin: .5em 0; }
@@ -33,7 +36,7 @@
 /* Icons right after the method name (not pushed to the right edge, which on wide screens tears them from the label). */
 .paynet-wc-method .paynet-wc-icons { margin-left: 0; }
 /* Inner radios follow the theme text colour and size instead of small browser-blue ones; the label stays clickable. */
-.paynet-wc-method > label input[type="radio"], .paynet-wc-card label input[type="radio"] { accent-color: currentColor; width: 1.15em; height: 1.15em; margin: 0; flex: none; cursor: pointer; }
+.paynet-wc-method > label input[type="radio"], .paynet-wc-card label input[type="radio"] { accent-color: currentColor; width: 1.35em; height: 1.35em; margin: 0; flex: none; cursor: pointer; }
 /* Test mode notice: a separate badge (classic checkout and Checkout block). */
 .paynet-wc-test-badge-wrap { margin: 0 0 .5em; }
 .paynet-wc-test-badge { display: inline-block; background: #fcf0a3; color: #1e1e1e; border-radius: 4px; padding: .15em .5em; font-size: .9em; font-weight: 600; line-height: 1.5; }

@@ -322,7 +322,8 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 			}
 		}
 		return array(
-			'url'    => is_readable( PAYNET_WC_DIR . 'assets/images/' . $id . '.svg' ) ? PAYNET_WC_URL . 'assets/images/' . $id . '.svg' : '',
+			// ?ver= — after a plugin update browsers and site caches pick up changed icons (same file names).
+			'url'    => is_readable( PAYNET_WC_DIR . 'assets/images/' . $id . '.svg' ) ? PAYNET_WC_URL . 'assets/images/' . $id . '.svg?ver=' . PAYNET_WC_VERSION : '',
 			'custom' => false,
 		);
 	}
@@ -660,7 +661,7 @@ class Paynet_WC_Gateway extends WC_Payment_Gateway {
 					<?php
 					foreach ( self::ICONS as $id => $label ) :
 						$src     = $this->icon_source( $id );
-						$default = PAYNET_WC_URL . 'assets/images/' . $id . '.svg';
+						$default = PAYNET_WC_URL . 'assets/images/' . $id . '.svg?ver=' . PAYNET_WC_VERSION;
 						?>
 						<tr data-icon="<?php echo esc_attr( $id ); ?>">
 							<td style="width:9em"><?php echo esc_html( $label ); ?></td>
