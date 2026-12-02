@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Paynet for WooCommerce\n"
+"Project-Id-Version: Payment Gateway for Paynet e-Commerce Checkout for WooCommerce\n"
 "Report-Msgid-Bugs-To: https://github.com/paynet-business/paynet-woocommerce/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,16 +12,16 @@ msgstr ""
 "X-Domain: paynet-for-woocommerce\n"
 
 #. Plugin Name of the plugin
-msgid "Paynet for WooCommerce"
-msgstr "Paynet pentru WooCommerce"
+msgid "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce"
+msgstr "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce"
 
 #. Plugin URI of the plugin
 msgid "https://docs.paynet.md/api/"
 msgstr "https://docs.paynet.md/api/"
 
 #. Description of the plugin
-msgid "Accept card, Apple Pay and Google Pay payments through the Paynet payment page (Paynet Ecom API)."
-msgstr "Acceptați plăți cu cardul, Apple Pay și Google Pay prin pagina de plată Paynet (Paynet Ecom API)."
+msgid "Accept cards, Apple Pay, Google Pay, Paynet wallet, MIA and Cash Invoice in WooCommerce through the secure Paynet payment page (Moldova)."
+msgstr "Acceptați plăți cu cardul, Apple Pay, Google Pay, portofelul Paynet, MIA și Cash Invoice în WooCommerce prin pagina securizată de plată Paynet (Moldova)."
 
 #. Author of the plugin
 msgid "Paynet Services SRL"
@@ -417,8 +417,8 @@ msgstr "Paynet: plata #%1$s a fost confirmată (%2$s)."
 msgid "Paynet: check order #%s"
 msgstr "Paynet: verificați comanda nr. %s"
 
-msgid "Paynet for WooCommerce requires 64-bit PHP."
-msgstr "Paynet pentru WooCommerce necesită PHP pe 64 de biți."
+msgid "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires 64-bit PHP."
+msgstr "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce necesită PHP pe 64 de biți."
 
 msgid "Plugin activation error"
 msgstr "Eroare la activarea modulului"
@@ -426,13 +426,13 @@ msgstr "Eroare la activarea modulului"
 msgid "Settings"
 msgstr "Setări"
 
-msgid "Paynet for WooCommerce requires WooCommerce to be installed and active."
-msgstr "Paynet pentru WooCommerce necesită WooCommerce instalat și activ."
+msgid "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires WooCommerce to be installed and active."
+msgstr "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce necesită WooCommerce instalat și activ."
 
 #. translators: %s: minimum WooCommerce version
 #, php-format
-msgid "Paynet for WooCommerce requires WooCommerce %s or later."
-msgstr "Paynet pentru WooCommerce necesită WooCommerce %s sau mai nou."
+msgid "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires WooCommerce %s or later."
+msgstr "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce necesită WooCommerce %s sau mai nou."
 
 msgid "The old \"Paynet Moldova Gateway\" plugin is active. Deactivate it: both plugins receive payment notifications at the same address."
 msgstr "Modulul vechi „Paynet Moldova Gateway” este activ. Dezactivați-l: ambele module primesc notificările despre plată la aceeași adresă."

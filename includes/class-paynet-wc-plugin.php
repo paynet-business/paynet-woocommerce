@@ -55,7 +55,7 @@ final class Paynet_WC_Plugin {
 		if ( PHP_INT_SIZE < 8 ) {
 			deactivate_plugins( plugin_basename( PAYNET_WC_FILE ) );
 			wp_die(
-				esc_html__( 'Paynet for WooCommerce requires 64-bit PHP.', 'paynet-for-woocommerce' ),
+				esc_html__( 'Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires 64-bit PHP.', 'paynet-for-woocommerce' ),
 				esc_html__( 'Plugin activation error', 'paynet-for-woocommerce' ),
 				array( 'back_link' => true )
 			);
@@ -189,7 +189,7 @@ final class Paynet_WC_Plugin {
 	 * Notice: WooCommerce missing.
 	 */
 	public function notice_no_woocommerce() {
-		echo '<div class="notice notice-error"><p>' . esc_html__( 'Paynet for WooCommerce requires WooCommerce to be installed and active.', 'paynet-for-woocommerce' ) . '</p></div>';
+		echo '<div class="notice notice-error"><p>' . esc_html__( 'Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires WooCommerce to be installed and active.', 'paynet-for-woocommerce' ) . '</p></div>';
 	}
 
 	/**
@@ -197,7 +197,7 @@ final class Paynet_WC_Plugin {
 	 */
 	public function notice_old_woocommerce() {
 		/* translators: %s: minimum WooCommerce version */
-		$text = sprintf( __( 'Paynet for WooCommerce requires WooCommerce %s or later.', 'paynet-for-woocommerce' ), PAYNET_WC_MIN_WC );
+		$text = sprintf( __( 'Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires WooCommerce %s or later.', 'paynet-for-woocommerce' ), PAYNET_WC_MIN_WC );
 		echo '<div class="notice notice-error"><p>' . esc_html( $text ) . '</p></div>';
 	}
 

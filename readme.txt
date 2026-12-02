@@ -1,6 +1,6 @@
-=== Paynet for WooCommerce ===
+=== Payment Gateway for Paynet e-Commerce Checkout for WooCommerce ===
 Contributors: paynet
-Tags: payment gateway, moldova, apple pay, google pay, credit card
+Tags: paynet, payment gateway, moldova, apple pay, google pay
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -12,7 +12,7 @@ Accept cards, Apple Pay, Google Pay, Paynet wallet, MIA and Cash Invoice in WooC
 
 == Description ==
 
-Paynet for WooCommerce connects your store to the Paynet Ecom API. At checkout the customer is redirected to the secure Paynet payment page and pays by card, Apple Pay, Google Pay, Paynet wallet, MIA instant payment or Cash Invoice — the methods Paynet has enabled for your store. Card data is entered only on the Paynet page and never reaches your site.
+Payment Gateway for Paynet e-Commerce Checkout for WooCommerce connects your store to the Paynet Ecom API. At checkout the customer is redirected to the secure Paynet payment page and pays by card, Apple Pay, Google Pay, Paynet wallet, MIA instant payment or Cash Invoice — the methods Paynet has enabled for your store. Card data is entered only on the Paynet page and never reaches your site.
 
 = Features =
 
@@ -38,7 +38,7 @@ Documentation: [docs.paynet.md/api](https://docs.paynet.md/api/) · Support: sup
 
 == Installation ==
 
-1. Install and activate the plugin (Plugins → Add New → search "Paynet for WooCommerce").
+1. Install and activate the plugin: Plugins → Add New → Upload Plugin → choose the plugin zip file → Install Now → Activate. Once the plugin is in the WordPress.org directory, you can also search for "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce" under Plugins → Add New.
 2. Go to WooCommerce → Settings → Payments → Paynet.
 3. Test mode: click "Fill with test credentials", then "Save changes". Click "Check connection".
 4. Place a test order and pay with a test card from the Paynet documentation.
@@ -49,10 +49,14 @@ One sale area is meant for one website: order numbers and the notification addre
 
 = Switching from the old "Paynet Moldova Gateway" plugin =
 
+Do not let both plugins accept payments at the same time. To test the new plugin first, use a staging copy of your site.
+
 1. Get the new Ecom API credentials from Paynet (the old plugin's credentials are not used).
-2. Install this plugin, enter the credentials and click "Check connection".
-3. Make a test payment, then switch to live mode.
-4. Deactivate the old plugin. Nothing has to be changed in Paynet: the notification address stays the same.
+2. Install this plugin but leave "Enable Paynet" off. Set "Mode" to "Live", enter the live credentials, click "Check connection" and save.
+3. Deactivate the old plugin, then turn on "Enable Paynet" in this plugin and save. Do both steps one right after the other.
+4. Place a small real order to check the payment, and refund it from the order page if needed.
+
+Nothing has to be changed in Paynet: the notification address stays the same.
 
 Orders paid with the old plugin keep working: their notifications and return links are confirmed through the new API. Refunds of such orders are made in the Paynet merchant cabinet.
 
@@ -99,18 +103,13 @@ This plugin connects to the Paynet Ecom API, a service of Paynet Services SRL (M
 == Changelog ==
 
 = 1.0.1 =
-* Checkout: method list icons right after each method name, theme-styled radio buttons, a more readable MIA logo, the test mode notice as a separate highlighted badge (classic checkout and Checkout block).
-* Saved cards: card tiles with the brand logo, the chosen card outlined.
-* Settings: a hint when two or more payment methods are chosen and the title still names cards or wallets.
-* Default title "Online payment" / "Оплата онлайн" / "Achitare online"; a title still equal to an earlier default (e.g. "Card, Apple Pay, Google Pay") switches to it automatically.
-
-= 1.0.0 =
-* First release on WordPress.org: payments through the Paynet Ecom API (classic checkout, Checkout block, HPOS), refunds, saved cards, test mode, payment methods on the site with own icons, switching from "Paynet Moldova Gateway", English, Russian and Romanian.
+* First release: payments through the Paynet Ecom API (classic checkout, Checkout block, HPOS), refunds, saved cards, test mode.
+* Payment methods on the site: all methods Paynet has enabled or the ones you choose (cards with Apple Pay and Google Pay, Paynet wallet, MIA, Cash Invoice).
+* Own payment method icons, replaceable from the media library.
+* Switching from "Paynet Moldova Gateway" without changes in Paynet.
+* English, Russian and Romanian.
 
 == Upgrade Notice ==
 
 = 1.0.1 =
-Checkout layout fixes. Clear the site cache after updating.
-
-= 1.0.0 =
 First release. If you use the old "Paynet Moldova Gateway" plugin, see "Switching from the old plugin" in the installation notes.

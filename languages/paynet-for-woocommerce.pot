@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Paynet for WooCommerce\n"
+"Project-Id-Version: Payment Gateway for Paynet e-Commerce Checkout for WooCommerce\n"
 "Report-Msgid-Bugs-To: https://github.com/paynet-business/paynet-woocommerce/issues\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -10,7 +10,7 @@ msgstr ""
 "X-Domain: paynet-for-woocommerce\n"
 
 #. Plugin Name of the plugin
-msgid "Paynet for WooCommerce"
+msgid "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -18,7 +18,7 @@ msgid "https://docs.paynet.md/api/"
 msgstr ""
 
 #. Description of the plugin
-msgid "Accept card, Apple Pay and Google Pay payments through the Paynet payment page (Paynet Ecom API)."
+msgid "Accept cards, Apple Pay, Google Pay, Paynet wallet, MIA and Cash Invoice in WooCommerce through the secure Paynet payment page (Moldova)."
 msgstr ""
 
 #. Author of the plugin
@@ -532,7 +532,7 @@ msgid "Paynet: check order #%s"
 msgstr ""
 
 #: includes/class-paynet-wc-plugin.php:58
-msgid "Paynet for WooCommerce requires 64-bit PHP."
+msgid "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires 64-bit PHP."
 msgstr ""
 
 #: includes/class-paynet-wc-plugin.php:59
@@ -544,13 +544,13 @@ msgid "Settings"
 msgstr ""
 
 #: includes/class-paynet-wc-plugin.php:192
-msgid "Paynet for WooCommerce requires WooCommerce to be installed and active."
+msgid "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""
 
 #. translators: %s: minimum WooCommerce version
 #: includes/class-paynet-wc-plugin.php:200
 #, php-format
-msgid "Paynet for WooCommerce requires WooCommerce %s or later."
+msgid "Payment Gateway for Paynet e-Commerce Checkout for WooCommerce requires WooCommerce %s or later."
 msgstr ""
 
 #: includes/class-paynet-wc-plugin.php:214
