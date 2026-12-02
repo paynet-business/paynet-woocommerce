@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Payment Gateway for Paynet e-Commerce Checkout for WooCommerce\n"
-"Report-Msgid-Bugs-To: https://github.com/paynet-business/paynet-woocommerce/issues\n"
+"Report-Msgid-Bugs-To: support@paynet.md\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
