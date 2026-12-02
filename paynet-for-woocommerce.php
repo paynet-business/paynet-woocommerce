@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:          Paynet for WooCommerce
+ * Plugin Name:          Payment Gateway for Paynet e-Commerce Checkout for WooCommerce
  * Plugin URI:           https://docs.paynet.md/api/
- * Description:          Accept card, Apple Pay and Google Pay payments through the Paynet payment page (Paynet Ecom API).
+ * Description:          Accept cards, Apple Pay, Google Pay, Paynet wallet, MIA and Cash Invoice in WooCommerce through the secure Paynet payment page (Moldova).
  * Version:              1.0.1
  * Requires at least:    6.5
  * Requires PHP:         7.4

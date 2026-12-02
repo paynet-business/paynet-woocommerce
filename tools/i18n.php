@@ -176,7 +176,7 @@ function build_pot( $root, &$errors ) {
 
 function pot_text( $entries ) {
 	$s  = "# Copyright (C) Paynet Services SRL\n# This file is distributed under the GPLv2 or later.\nmsgid \"\"\nmsgstr \"\"\n";
-	$s .= "\"Project-Id-Version: Paynet for WooCommerce\\n\"\n\"Report-Msgid-Bugs-To: https://github.com/paynet-business/paynet-woocommerce/issues\\n\"\n";
+	$s .= "\"Project-Id-Version: Payment Gateway for Paynet e-Commerce Checkout for WooCommerce\\n\"\n\"Report-Msgid-Bugs-To: https://github.com/paynet-business/paynet-woocommerce/issues\\n\"\n";
 	$s .= "\"MIME-Version: 1.0\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Content-Transfer-Encoding: 8bit\\n\"\n\"X-Domain: " . DOMAIN . "\\n\"\n";
 	foreach ( $entries as $e ) {
 		$s .= "\n";

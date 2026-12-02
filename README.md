@@ -1,4 +1,4 @@
-# Paynet for WooCommerce
+# Payment Gateway for Paynet e-Commerce Checkout for WooCommerce
 
 WooCommerce payment gateway for the Paynet Ecom API (cards, Apple Pay, Google Pay, Paynet wallet, MIA, Cash Invoice via the Paynet payment page).
 
