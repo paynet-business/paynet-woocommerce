@@ -13,7 +13,7 @@ test.describe.configure( { mode: 'serial' } );
 
 test( 'S2-1 Plugin is active and listed in WooCommerce payments', async ( { page } ) => {
 	await page.goto( '/wp-admin/plugins.php' );
-	await expect( page.locator( 'tr[data-slug="paynet-for-woocommerce"].active' ) ).toBeVisible();
+	await expect( page.locator( 'tr[data-plugin="paynet-for-woocommerce/paynet-for-woocommerce.php"].active' ) ).toBeVisible();
 	await page.goto( SETTINGS );
 	await expect( page.locator( '#woocommerce_paynet_wc_enabled' ) ).toBeVisible();
 } );
